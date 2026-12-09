@@ -427,6 +427,7 @@ form textarea {
   color: white;
   margin-bottom: 20px;
   font-family: inherit;
+  font-size: 16px; /* Prevents automatic focus zoom on mobile Safari */
   border-radius: 3px;
   outline: none;
 }
@@ -453,6 +454,59 @@ form button {
 form button:disabled {
   opacity: .65;
   cursor: not-allowed;
+}
+
+/* BOOKING SUCCESS CONFIRMATION */
+
+.booking-success {
+  display: none;
+  background: var(--dark);
+  border: 1px solid #383838;
+  border-top: 4px solid #25D366;
+  border-radius: 5px;
+  padding: 35px;
+  text-align: center;
+}
+
+.booking-success.active {
+  display: block;
+}
+
+.booking-success-icon {
+  width: 62px;
+  height: 62px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 20px;
+  border-radius: 50%;
+  background: rgba(37,211,102,.12);
+  color: #25D366;
+  font-size: 34px;
+  font-weight: 800;
+}
+
+.booking-success h3 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 22px;
+  margin-bottom: 12px;
+}
+
+.booking-success p {
+  color: var(--grey);
+  font-size: 14px;
+  margin-bottom: 22px;
+}
+
+.booking-success .button {
+  margin: 5px;
+}
+
+.booking-success .success-note {
+  display: block;
+  margin-top: 16px;
+  color: #888;
+  font-size: 12px;
 }
 
 /* GALLERY MORE PHOTOS */
@@ -1157,6 +1211,27 @@ footer p {
       </button>
 
     </form>
+
+    <div class="booking-success" id="bookingSuccess" role="status" aria-live="polite">
+      <div class="booking-success-icon" aria-hidden="true">&#10003;</div>
+      <h3>ENQUIRY RECEIVED!</h3>
+      <p>
+        Thank you for choosing Ndinelao MC Services.
+        Your booking enquiry has been submitted successfully and is now
+        pending review. We'll be in touch using the contact details you provided.
+      </p>
+      <a
+        href="#"
+        class="button"
+        id="bookingSuccessWhatsApp"
+        target="_blank"
+        rel="noopener noreferrer">
+        CHAT WITH US ON WHATSAPP
+      </a>
+      <span class="success-note">
+        WhatsApp is optional. Your enquiry has already been submitted.
+      </span>
+    </div>
   </div>
 </div>
 
@@ -1613,11 +1688,10 @@ bookingForm.addEventListener("submit", async function(e) {
       "?text=" +
       encodeURIComponent(bookingMessage);
 
-    alert(
-      "Your booking enquiry has been submitted successfully!\n\nYour request is now pending approval. WhatsApp will open so you can also send your enquiry directly."
-    );
-
-    window.location.href = whatsappURL;
+    /* Show confirmation in the website. WhatsApp remains optional. */
+    document.getElementById("bookingSuccessWhatsApp").href = whatsappURL;
+    bookingForm.style.display = "none";
+    document.getElementById("bookingSuccess").classList.add("active");
 
   } catch (error) {
     console.error("Booking process error:", error);
