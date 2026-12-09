@@ -1,0 +1,1701 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>NDINELAO MC SERVICES | Professional Event Hosting</title>
+
+<meta name="description" content="Book Ndinelao Mwaalwa Haipinge, professional Master of Ceremonies in Namibia. Weddings, corporate events, beauty pageants and more.">
+
+<link rel="icon" type="image/jpeg" href="logo.jpeg">
+<link rel="apple-touch-icon" href="logo.jpeg">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+
+:root {
+  --red: #e32636;
+  --dark-red: #a91624;
+  --black: #090909;
+  --dark: #141414;
+  --grey: #aaa;
+  --white: #fff;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--black);
+  color: var(--white);
+  font-family: 'DM Sans', sans-serif;
+  line-height: 1.7;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.container {
+  width: 90%;
+  max-width: 1200px;
+  margin: auto;
+}
+
+/* HEADER */
+
+header {
+  background: rgba(9,9,9,.97);
+  border-bottom: 1px solid #292929;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+nav {
+  min-height: 85px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.logo img {
+  height: 65px;
+  width: auto;
+  max-width: 190px;
+  object-fit: contain;
+  display: block;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  list-style: none;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.nav-links a:hover {
+  color: var(--red);
+}
+
+.nav-book {
+  background: var(--red);
+  padding: 11px 18px;
+  border-radius: 3px;
+}
+
+.nav-book:hover {
+  background: var(--dark-red);
+  color: white !important;
+}
+
+/* GENERAL */
+
+section {
+  padding: 95px 0;
+}
+
+.eyebrow,
+.section-label {
+  color: var(--red);
+  font-size: 12px;
+  letter-spacing: 3px;
+  font-weight: 800;
+  text-transform: uppercase;
+  margin-bottom: 15px;
+}
+
+.section-title {
+  font-family: 'Montserrat', sans-serif;
+  font-size: clamp(30px, 4vw, 45px);
+  font-weight: 900;
+  line-height: 1.2;
+  margin-bottom: 22px;
+  text-transform: uppercase;
+}
+
+.section-title span {
+  color: var(--red);
+}
+
+/* BUTTONS */
+
+.button {
+  display: inline-block;
+  padding: 14px 25px;
+  background: var(--red);
+  border: 1px solid var(--red);
+  color: white;
+  font-weight: 800;
+  font-size: 12px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  border-radius: 3px;
+  transition: .3s;
+  cursor: pointer;
+}
+
+.button:hover {
+  background: transparent;
+  color: var(--red);
+}
+
+.button-outline {
+  background: transparent;
+  border-color: #777;
+  margin-left: 10px;
+}
+
+/* HERO */
+
+.hero {
+  min-height: 680px;
+  display: flex;
+  align-items: center;
+  background:
+    linear-gradient(90deg, rgba(0,0,0,.95), rgba(0,0,0,.68), rgba(0,0,0,.3)),
+    url("images/hero.jpeg")
+    center/cover no-repeat;
+}
+
+.hero-content {
+  max-width: 790px;
+  padding: 100px 0;
+}
+
+.hero h1 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: clamp(43px, 7vw, 82px);
+  font-weight: 900;
+  line-height: 1.08;
+  margin-bottom: 25px;
+}
+
+.hero h1 span {
+  color: var(--red);
+}
+
+.hero p {
+  color: #ccc;
+  font-size: 17px;
+  max-width: 550px;
+  margin-bottom: 35px;
+}
+
+/* ABOUT */
+
+.intro {
+  background: var(--dark);
+}
+
+.intro-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 60px;
+  align-items: center;
+}
+
+.intro-text p {
+  color: var(--grey);
+  margin-bottom: 20px;
+}
+
+.intro-image {
+  width: 100%;
+  height: 430px;
+  object-fit: cover;
+  border-radius: 4px;
+  border-left: 5px solid var(--red);
+}
+
+/* SERVICES */
+
+.section-heading {
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto 50px;
+}
+
+.section-heading p {
+  color: var(--grey);
+}
+
+.service-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 20px;
+}
+
+.service-card {
+  background: var(--dark);
+  padding: 35px 28px;
+  border-bottom: 3px solid #292929;
+  transition: .3s;
+}
+
+.service-card:hover {
+  border-color: var(--red);
+  transform: translateY(-6px);
+}
+
+.service-number {
+  color: var(--red);
+  font-family: 'Montserrat', sans-serif;
+  font-size: 28px;
+  font-weight: 900;
+  margin-bottom: 18px;
+}
+
+.service-card h3 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 17px;
+  margin-bottom: 12px;
+  text-transform: uppercase;
+}
+
+.service-card p {
+  color: var(--grey);
+  font-size: 14px;
+}
+
+/* CTA BANNER */
+
+.banner {
+  background:
+    linear-gradient(rgba(120,0,10,.88),rgba(0,0,0,.9)),
+    url("https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=1800&q=85")
+    center/cover;
+  text-align: center;
+}
+
+.banner h2 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: clamp(30px,5vw,55px);
+  font-weight: 900;
+  line-height: 1.2;
+  margin-bottom: 20px;
+}
+
+.banner p {
+  color: #ddd;
+  margin-bottom: 30px;
+}
+
+/* GALLERY */
+
+.gallery {
+  background: var(--dark);
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+  margin-top: 40px;
+}
+
+.gallery-grid img {
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+  border-radius: 3px;
+  transition: .3s;
+  cursor: pointer;
+}
+
+.gallery-grid img:hover {
+  transform: scale(1.03);
+  filter: brightness(.8);
+}
+
+/* GALLERY LIGHTBOX */
+
+.lightbox {
+  display: none;
+  position: fixed;
+  z-index: 2000;
+  inset: 0;
+  background: rgba(0,0,0,.95);
+  justify-content: center;
+  align-items: center;
+  padding: 30px;
+}
+
+.lightbox.active {
+  display: flex;
+}
+
+.lightbox img {
+  max-width: 90%;
+  max-height: 85vh;
+  object-fit: contain;
+  border: 2px solid #333;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 20px;
+  right: 30px;
+  color: white;
+  font-size: 40px;
+  cursor: pointer;
+  background: none;
+  border: none;
+}
+
+/* BOOKING */
+
+.booking-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 55px;
+}
+
+.booking-info p {
+  color: var(--grey);
+  margin-bottom: 25px;
+}
+
+.contact-detail {
+  margin: 20px 0;
+  color: #ddd;
+  overflow-wrap: anywhere;
+}
+
+.contact-detail strong {
+  color: var(--red);
+  display: block;
+  font-size: 12px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.contact-detail a:hover {
+  color: var(--red);
+}
+
+.social-link {
+  display: inline-block;
+  margin-top: 12px;
+  color: var(--red);
+  font-weight: 700;
+}
+
+/* FORM */
+
+form {
+  background: var(--dark);
+  padding: 35px;
+  border-radius: 5px;
+}
+
+form label {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 7px;
+}
+
+form input,
+form select,
+form textarea {
+  width: 100%;
+  background: #1d1d1d;
+  border: 1px solid #383838;
+  padding: 14px;
+  color: white;
+  margin-bottom: 20px;
+  font-family: inherit;
+  border-radius: 3px;
+  outline: none;
+}
+
+form input:focus,
+form select:focus,
+form textarea:focus {
+  border-color: var(--red);
+}
+
+form select option {
+  background: #1d1d1d;
+}
+
+form textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+form button {
+  width: 100%;
+}
+
+form button:disabled {
+  opacity: .65;
+  cursor: not-allowed;
+}
+
+/* GALLERY MORE PHOTOS */
+
+.gallery-grid img:nth-child(n+5) { display: none; }
+.gallery-grid.expanded img:nth-child(n+5) { display: block; }
+
+.gallery-more-wrap {
+  text-align: center;
+  margin-top: 30px;
+}
+
+/* BOOKING POP-UP */
+
+.booking-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  background: rgba(0,0,0,.88);
+  padding: 25px;
+  align-items: center;
+  justify-content: center;
+  overflow-y: auto;
+}
+
+.booking-modal.active {
+  display: flex;
+}
+
+.booking-modal-panel {
+  position: relative;
+  width: 100%;
+  max-width: 650px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: #111;
+  border: 1px solid #383838;
+  border-top: 4px solid var(--red);
+  border-radius: 5px;
+  padding: 35px;
+  box-shadow: 0 20px 70px rgba(0,0,0,.65);
+}
+
+.booking-modal-heading {
+  padding-right: 35px;
+  margin-bottom: 25px;
+}
+
+.booking-modal-heading p {
+  color: var(--grey);
+  font-size: 14px;
+}
+
+.booking-modal-close {
+  position: absolute;
+  top: 12px;
+  right: 18px;
+  color: white;
+  background: transparent;
+  border: 0;
+  font-size: 34px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.booking-modal-close:hover {
+  color: var(--red);
+}
+
+.date-range-fields {
+  display: none;
+}
+
+.date-range-fields.active {
+  display: block;
+}
+
+body.modal-open {
+  overflow: hidden;
+}
+
+/* DATE AVAILABILITY MESSAGE */
+
+.availability-message {
+  display: none;
+  margin: -5px 0 20px;
+  padding: 12px 14px;
+  border-radius: 3px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.availability-message.available {
+  display: block;
+  background: rgba(37,211,102,.10);
+  border: 1px solid rgba(37,211,102,.35);
+  color: #65df91;
+}
+
+.availability-message.unavailable {
+  display: block;
+  background: rgba(227,38,54,.12);
+  border: 1px solid rgba(227,38,54,.4);
+  color: #ff7884;
+}
+
+.availability-message.checking {
+  display: block;
+  background: rgba(255,255,255,.06);
+  border: 1px solid #444;
+  color: #ccc;
+}
+
+/* HONEYPOT */
+
+.hidden-field {
+  display: none;
+}
+
+/* FOOTER */
+
+footer {
+  background: #050505;
+  padding: 35px 0;
+  border-top: 1px solid #292929;
+}
+
+.footer-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+footer p {
+  font-size: 12px;
+  color: var(--grey);
+}
+
+.footer-brand {
+  display: flex;
+  align-items: center;
+}
+
+.footer-brand img {
+  height: 55px;
+  width: auto;
+  max-width: 170px;
+  object-fit: contain;
+  display: block;
+}
+
+/* FLOATING WHATSAPP */
+
+.whatsapp-float {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  background: #25D366;
+  color: white;
+  padding: 14px 20px;
+  border-radius: 50px;
+  font-weight: 800;
+  font-size: 13px;
+  z-index: 999;
+  box-shadow: 0 5px 20px rgba(0,0,0,.4);
+}
+
+/* MOBILE */
+
+@media(max-width:768px) {
+
+  nav {
+    min-height: 75px;
+  }
+
+  .logo img {
+    height: 55px;
+    max-width: 145px;
+  }
+
+  .nav-links {
+    gap: 12px;
+    font-size: 10px;
+  }
+
+  .hero {
+    min-height: 580px;
+  }
+
+  .intro-grid,
+  .booking-grid {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+
+  .service-grid {
+    grid-template-columns: repeat(2,1fr);
+  }
+
+  .gallery-grid {
+    grid-template-columns: repeat(2,1fr);
+  }
+
+  .intro-image {
+    height: 320px;
+  }
+}
+
+@media(max-width:480px) {
+
+  .container {
+    width: 92%;
+  }
+
+  nav {
+    min-height: 65px;
+  }
+
+  .logo img {
+    height: 45px;
+    max-width: 105px;
+  }
+
+  .nav-links {
+    gap: 9px;
+    font-size: 9px;
+  }
+
+  .nav-links li:nth-child(2),
+  .nav-links li:nth-child(3) {
+    display: none;
+  }
+
+  .nav-book {
+    padding: 9px 12px;
+  }
+
+  .hero h1 {
+    font-size: 43px;
+  }
+
+  section {
+    padding: 70px 0;
+  }
+
+  .service-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .gallery-grid img {
+    height: 170px;
+  }
+
+  .booking-modal {
+    padding: 12px;
+  }
+
+  .booking-modal-panel {
+    padding: 25px 20px;
+    max-height: 94vh;
+  }
+
+  form {
+    padding: 23px;
+  }
+
+  .button-outline {
+    margin: 12px 0 0;
+  }
+
+  .footer-content {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .footer-brand img {
+    height: 48px;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<header>
+  <div class="container">
+    <nav>
+
+      <a href="#home" class="logo">
+        <img src="logo.jpeg" alt="NDINELAO MC SERVICES Logo">
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#home">HOME</a></li>
+        <li><a href="#about">ABOUT</a></li>
+        <li><a href="#services">SERVICES</a></li>
+        <li><a href="#gallery">MEMORIES</a></li>
+        <li><a href="#booking" class="nav-book" data-booking-open>BOOK US</a></li>
+      </ul>
+
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+  <div class="container">
+    <div class="hero-content">
+
+      <div class="eyebrow">NDINELAO MC SERVICES</div>
+
+      <h1>
+        YOUR EVENT.<br>
+        YOUR MOMENT.<br>
+        <span>OUR STAGE.</span>
+      </h1>
+
+      <p>
+        The voice behind your unforgettable moments.
+        Professional event hosting, engaging experiences
+        and memorable celebrations.
+      </p>
+
+      <a href="#booking" class="button" data-booking-open>CLICK TO BOOK US NOW</a>
+
+      <a href="#services" class="button button-outline">
+        EXPLORE SERVICES
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+
+<section class="intro" id="about">
+  <div class="container intro-grid">
+
+    <div class="intro-text">
+
+      <div class="section-label">MEET YOUR HOST</div>
+
+      <h2 class="section-title">
+        INTRODUCING <span>NDINELAO THE MC.</span>
+      </h2>
+
+      <h3 style="font-size:20px;margin-bottom:18px;">
+        Ndinelao Mwaalwa Haipinge
+      </h3>
+
+      <p>
+        Ndinelao Mwaalwa Haipinge is a passionate and dynamic
+        Master of Ceremonies based in Namibia. With a natural
+        flair for engaging audiences and bringing people
+        together, she is dedicated to creating memorable
+        experiences through professional event hosting.
+      </p>
+
+      <p>
+        From corporate functions and prestigious award
+        ceremonies to beauty pageants, school gatherings
+        and weddings, Ndinelao brings confidence, elegance
+        and enthusiasm to every occasion.
+      </p>
+
+      <p>
+        Her approach is centred on professionalism,
+        audience engagement and ensuring that every event
+        flows seamlessly from beginning to end.
+      </p>
+
+      <p style="color:white;font-weight:700;">
+        "Bringing your event to life."
+      </p>
+
+      <a href="#booking" class="button" data-booking-open>CLICK TO BOOK US NOW</a>
+
+    </div>
+
+    <div>
+      <img
+        class="intro-image"
+        src="images/about.jpeg"
+        alt="Ndinelao Mwaalwa Haipinge">
+    </div>
+
+  </div>
+</section>
+
+<!-- SERVICES -->
+
+<section class="services" id="services">
+  <div class="container">
+
+    <div class="section-heading">
+
+      <div class="section-label">WHAT WE DO</div>
+
+      <h2 class="section-title">
+        OUR <span>SERVICES</span>
+      </h2>
+
+      <p>
+        Professional hosting for every occasion.
+        We bring the right presence, energy and personality
+        to your event.
+      </p>
+
+    </div>
+
+    <div class="service-grid">
+
+      <div class="service-card">
+        <div class="service-number">01</div>
+        <h3>WEDDINGS</h3>
+        <p>
+          Creating a beautiful atmosphere and keeping your wedding celebration flowing..
+        </p>
+      </div>
+
+      <div class="service-card">
+        <div class="service-number">02</div>
+        <h3>Beauty Pageants</h3>
+        <p>
+          Confident and engaging hosting for pageants,
+          competitions and talent showcases.
+        </p>
+      </div>
+
+      <div class="service-card">
+        <div class="service-number">03</div>
+        <h3>Award Ceremonies</h3>
+        <p>
+          Bringing elegance, excitement and professionalism
+          to recognition events.
+        </p>
+      </div>
+
+      <div class="service-card">
+        <div class="service-number">04</div>
+        <h3>School Gatherings</h3>
+        <p>
+          Engaging hosting for school celebrations,
+          graduations and special functions.
+        </p>
+      </div>
+
+      <div class="service-card">
+        <div class="service-number">05</div>
+        <h3>Corporate Events</h3>
+        <p>
+          Professional hosting for conferences, business functions and corporate celebrations.
+        </p>
+      </div>
+
+      <div class="service-card">
+        <div class="service-number">06</div>
+        <h3>Special Events</h3>
+        <p>
+          Have another occasion in mind? Let's make it
+          memorable together.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CALL TO ACTION -->
+
+<section class="banner">
+  <div class="container">
+
+    <div class="section-label">MAKE IT MEMORABLE</div>
+
+    <h2>
+      YOUR EVENT DESERVES<br>
+      AN EXCEPTIONAL HOST.
+    </h2>
+
+    <p>
+      Bringing your event to life.
+    </p>
+
+    <a href="#booking" class="button" data-booking-open>CLICK TO BOOK US NOW</a>
+
+  </div>
+</section>
+
+<!-- GALLERY -->
+
+<section class="gallery" id="gallery">
+  <div class="container">
+
+    <div class="section-heading">
+
+      <div class="section-label">A LOOK BACK</div>
+
+      <h2 class="section-title">
+        MEMORIES <span>WE HAVE MADE.</span>
+      </h2>
+
+      <p>
+        A glimpse into the atmosphere, energy and experiences
+        that make every event special.
+      </p>
+
+    </div>
+
+    <div class="gallery-grid">
+
+      <img src="images/gallery1.jpeg" alt="Ndinelao hosting an event">
+      <img src="images/gallery2.jpeg" alt="Ndinelao at a live event">
+      <img src="images/gallery3.jpeg" alt="Ndinelao hosting a celebration">
+      <img src="images/gallery4.jpeg" alt="Ndinelao on stage">
+      <img src="images/gallery5.jpeg" alt="Ndinelao at an event">
+      <img src="images/gallery6.jpeg" alt="Ndinelao hosting a function">
+      <img src="images/gallery7.jpeg" alt="Ndinelao engaging with an audience">
+      <img src="images/gallery8.jpeg" alt="Ndinelao MC Services event">
+
+    </div>
+
+    <div class="gallery-more-wrap">
+      <button type="button" class="button button-outline" id="galleryMoreButton">
+        VIEW MORE PHOTOS
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY LIGHTBOX -->
+
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" id="lightboxClose" aria-label="Close image">&times;</button>
+  <img src="" alt="Enlarged event photograph" id="lightboxImage">
+</div>
+
+<!-- BOOKING -->
+
+<section class="booking" id="booking">
+  <div class="container booking-grid">
+
+    <div class="booking-info">
+
+      <div class="section-label">LET'S MAKE IT HAPPEN</div>
+
+      <h2 class="section-title">
+        BOOK <span>US.</span>
+      </h2>
+
+      <p>
+        Planning an event? Ndinelao is ready to bring
+        confidence, energy and professionalism to your
+        special occasion. Get in touch to discuss your booking.
+      </p>
+
+      <div class="contact-detail">
+        <strong>Professional MC</strong>
+        Ndinelao Mwaalwa Haipinge
+      </div>
+
+      <div class="contact-detail">
+        <strong>Location</strong>
+        Namibia
+      </div>
+
+      <div class="contact-detail">
+        <strong>WhatsApp</strong>
+        <a href="https://wa.me/264816496173"
+           target="_blank" rel="noopener noreferrer">
+          +264 81 649 6173
+        </a>
+      </div>
+
+      <div class="contact-detail">
+        <strong>Instagram</strong>
+        <a href="https://www.instagram.com/ndinelao_the_mc/"
+           target="_blank" rel="noopener noreferrer">
+          @ndinelao_the_mc
+        </a>
+      </div>
+
+      <!-- NEW EMAIL CONTACT -->
+
+      <div class="contact-detail">
+        <strong>Email</strong>
+        <a href="mailto:ndinelaohaipinge2003@gmail.com">
+          ndinelaohaipinge2003@gmail.com
+        </a>
+      </div>
+
+      <a href="https://wa.me/264816496173"
+         target="_blank"
+         rel="noopener noreferrer"
+         class="button">
+        CHAT ON WHATSAPP
+      </a>
+
+      <br>
+
+      <a href="https://www.instagram.com/ndinelao_the_mc/"
+         target="_blank"
+         rel="noopener noreferrer"
+         class="social-link">
+        FOLLOW ON INSTAGRAM →
+      </a>
+
+    </div>
+
+    <div class="booking-action">
+      <div class="service-card">
+        <div class="service-number">REQUEST A QUOTE NOW</div>
+        <h3>READY TO MAKE YOUR EVENT SPECIAL?</h3>
+        <p>
+          Tell us about your event, preferred date and what you have in mind.
+          Request a quote and we'll be in touch.
+        </p>
+        <button type="button" class="button" data-booking-open>
+          CLICK TO BOOK US NOW
+        </button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- BOOKING FORM POP-UP -->
+
+<div class="booking-modal" id="bookingModal" aria-hidden="true">
+  <div class="booking-modal-panel" role="dialog" aria-modal="true" aria-labelledby="bookingModalTitle">
+
+    <button type="button" class="booking-modal-close" id="bookingModalClose" aria-label="Close booking form">&times;</button>
+
+    <div class="booking-modal-heading">
+      <div class="section-label">LET'S MAKE IT HAPPEN</div>
+      <h2 class="section-title" id="bookingModalTitle">REQUEST A <span>QUOTE.</span></h2>
+      <p>Share a few details about your event and we'll get back to you.</p>
+    </div>
+
+    <form id="bookingForm">
+
+      <label for="name">Full Name</label>
+      <input type="text" id="name" name="name" placeholder="Your full name" autocomplete="name" required>
+
+      <label for="phone">Phone Number</label>
+      <input type="tel" id="phone" name="phone" placeholder="Your contact number" autocomplete="tel" required>
+
+      <label for="event">Type of Event</label>
+      <select id="event" name="event" required>
+        <option value="">Select your event</option>
+        <option>Corporate Event</option>
+        <option>Beauty Pageant</option>
+        <option>Award Ceremony</option>
+        <option>School Gathering</option>
+        <option>Wedding</option>
+        <option>Special Event</option>
+        <option>Other</option>
+      </select>
+
+      <label for="bookingDuration">Booking Duration</label>
+      <select id="bookingDuration" name="booking_duration" required>
+        <option value="">Select booking duration</option>
+        <option value="One day booking">One-day booking</option>
+        <option value="More than one day">More than one day</option>
+      </select>
+
+      <div id="singleDateField">
+        <label for="eventDate">Event Date</label>
+        <input type="date" id="eventDate" name="event_date">
+      </div>
+
+      <div class="date-range-fields" id="dateRangeFields">
+        <label for="fromDate">From Date</label>
+        <input type="date" id="fromDate" name="from_date">
+
+        <label for="toDate">To Date</label>
+        <input type="date" id="toDate" name="to_date">
+      </div>
+
+      <div
+        id="dateAvailabilityMessage"
+        class="availability-message"
+        role="status"
+        aria-live="polite">
+      </div>
+
+      <label for="location">Event Location</label>
+      <input type="text" id="location" name="location" placeholder="Where is your event?" required>
+
+      <label for="message">Additional Information</label>
+      <textarea id="message" name="message" placeholder="Tell us more about your event..."></textarea>
+
+      <button type="submit" class="button" id="bookingSubmitButton">
+        REQUEST A QUOTE
+      </button>
+
+    </form>
+  </div>
+</div>
+
+<!-- FOOTER -->
+
+<footer>
+  <div class="container footer-content">
+
+    <a href="#home" class="footer-brand">
+      <img src="logo.jpeg" alt="NDINELAO MC SERVICES Logo">
+    </a>
+
+    <p>
+      © <span id="year"></span>
+      NDINELAO MC SERVICES. All rights reserved.
+    </p>
+
+    <p>Bringing your event to life.</p>
+
+  </div>
+</footer>
+
+<!-- FLOATING WHATSAPP -->
+
+<a class="whatsapp-float"
+   href="https://wa.me/264816496173"
+   target="_blank"
+   rel="noopener noreferrer">
+  WhatsApp Us
+</a>
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+/* =========================================
+   SUPABASE CONFIGURATION
+========================================= */
+
+const SUPABASE_URL = "https://wslhrpwjqqstlzupaigc.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_Mhlx-j_DoHWB-GqoZmqWVw_taE0B90V";
+
+let supabaseClient = null;
+
+const supabaseConfigured =
+  SUPABASE_URL.startsWith("https://") &&
+  SUPABASE_URL.endsWith(".supabase.co") &&
+  SUPABASE_PUBLISHABLE_KEY !== "PASTE_YOUR_SUPABASE_PUBLISHABLE_KEY_HERE" &&
+  SUPABASE_PUBLISHABLE_KEY.trim() !== "";
+
+if (supabaseConfigured && window.supabase) {
+  supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_PUBLISHABLE_KEY
+  );
+}
+
+/* =========================================
+   GENERAL SETTINGS
+========================================= */
+
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+
+const WHATSAPP_NUMBER = "264816496173";
+
+/* =========================================
+   BOOKING MODAL
+========================================= */
+
+const bookingModal = document.getElementById("bookingModal");
+const bookingModalClose = document.getElementById("bookingModalClose");
+const bookingOpeners = document.querySelectorAll("[data-booking-open]");
+
+function openBookingModal(event) {
+  if (event) event.preventDefault();
+
+  bookingModal.classList.add("active");
+  bookingModal.setAttribute("aria-hidden", "false");
+  document.body.classList.add("modal-open");
+
+  document.getElementById("name").focus();
+}
+
+function closeBookingModal() {
+  bookingModal.classList.remove("active");
+  bookingModal.setAttribute("aria-hidden", "true");
+  document.body.classList.remove("modal-open");
+}
+
+bookingOpeners.forEach(function(opener) {
+  opener.addEventListener("click", openBookingModal);
+});
+
+bookingModalClose.addEventListener("click", closeBookingModal);
+
+bookingModal.addEventListener("click", function(e) {
+  if (e.target === bookingModal) {
+    closeBookingModal();
+  }
+});
+
+/* =========================================
+   BOOKING DATE FIELDS
+========================================= */
+
+const bookingForm = document.getElementById("bookingForm");
+const bookingDuration = document.getElementById("bookingDuration");
+const singleDateField = document.getElementById("singleDateField");
+const dateRangeFields = document.getElementById("dateRangeFields");
+
+const eventDate = document.getElementById("eventDate");
+const fromDate = document.getElementById("fromDate");
+const toDate = document.getElementById("toDate");
+
+const availabilityMessage =
+  document.getElementById("dateAvailabilityMessage");
+
+const submitButton =
+  document.getElementById("bookingSubmitButton");
+
+function getLocalToday() {
+  const now = new Date();
+
+  return new Date(
+    now.getTime() - now.getTimezoneOffset() * 60000
+  ).toISOString().split("T")[0];
+}
+
+const today = getLocalToday();
+
+eventDate.min = today;
+fromDate.min = today;
+toDate.min = today;
+
+function clearAvailabilityMessage() {
+  availabilityMessage.textContent = "";
+  availabilityMessage.className = "availability-message";
+}
+
+function showAvailabilityMessage(message, status) {
+  availabilityMessage.textContent = message;
+  availabilityMessage.className =
+    "availability-message " + status;
+}
+
+function getSelectedDates() {
+  if (bookingDuration.value === "More than one day") {
+    return {
+      startDate: fromDate.value,
+      endDate: toDate.value
+    };
+  }
+
+  return {
+    startDate: eventDate.value,
+    endDate: eventDate.value
+  };
+}
+
+function updateBookingDateFields() {
+  const multiDay =
+    bookingDuration.value === "More than one day";
+
+  singleDateField.style.display =
+    multiDay ? "none" : "block";
+
+  dateRangeFields.classList.toggle("active", multiDay);
+
+  eventDate.required = !multiDay;
+  fromDate.required = multiDay;
+  toDate.required = multiDay;
+
+  eventDate.disabled = multiDay;
+  fromDate.disabled = !multiDay;
+  toDate.disabled = !multiDay;
+
+  clearAvailabilityMessage();
+  checkSelectedDateAvailability();
+}
+
+bookingDuration.addEventListener(
+  "change",
+  updateBookingDateFields
+);
+
+updateBookingDateFields();
+
+fromDate.addEventListener("change", function() {
+  toDate.min = fromDate.value || today;
+
+  if (toDate.value && toDate.value < fromDate.value) {
+    toDate.value = "";
+  }
+
+  checkSelectedDateAvailability();
+});
+
+toDate.addEventListener(
+  "change",
+  checkSelectedDateAvailability
+);
+
+eventDate.addEventListener(
+  "change",
+  checkSelectedDateAvailability
+);
+
+/* =========================================
+   CHECK DATE AVAILABILITY
+========================================= */
+
+let availabilityRequestNumber = 0;
+
+async function checkSelectedDateAvailability() {
+  const requestNumber = ++availabilityRequestNumber;
+
+  if (!supabaseClient) {
+    clearAvailabilityMessage();
+    return;
+  }
+
+  const dates = getSelectedDates();
+
+  if (!dates.startDate || !dates.endDate) {
+    clearAvailabilityMessage();
+    return;
+  }
+
+  if (
+    dates.startDate < today ||
+    dates.endDate < dates.startDate
+  ) {
+    clearAvailabilityMessage();
+    return;
+  }
+
+  showAvailabilityMessage(
+    "Checking date availability...",
+    "checking"
+  );
+
+  try {
+    const { data, error } = await supabaseClient.rpc(
+      "check_booking_availability",
+      {
+        p_start_date: dates.startDate,
+        p_end_date: dates.endDate
+      }
+    );
+
+    if (requestNumber !== availabilityRequestNumber) {
+      return;
+    }
+
+    if (error) {
+      console.error("Availability check error:", error);
+
+      showAvailabilityMessage(
+        "We couldn't check this date right now. Please try again.",
+        "unavailable"
+      );
+
+      return;
+    }
+
+    if (data === true) {
+      showAvailabilityMessage(
+        "Good news! These dates are currently available. Your booking will only be confirmed after approval.",
+        "available"
+      );
+    } else {
+      showAvailabilityMessage(
+        "Sorry! This date is already booked off. Please select another date.",
+        "unavailable"
+      );
+    }
+
+  } catch (error) {
+    console.error("Availability check failed:", error);
+
+    if (requestNumber === availabilityRequestNumber) {
+      showAvailabilityMessage(
+        "We couldn't check availability. Please try again.",
+        "unavailable"
+      );
+    }
+  }
+}
+
+/* =========================================
+   SUBMIT BOOKING ENQUIRY
+========================================= */
+
+bookingForm.addEventListener("submit", async function(e) {
+  e.preventDefault();
+
+  if (!supabaseClient) {
+    alert(
+      "The booking system is not configured yet. Please contact us directly on WhatsApp."
+    );
+    return;
+  }
+
+  const name = document.getElementById("name").value.trim();
+  const phone = document.getElementById("phone").value.trim();
+  const eventType = document.getElementById("event").value;
+  const duration = bookingDuration.value;
+  const location = document.getElementById("location").value.trim();
+  const message = document.getElementById("message").value.trim();
+
+  const dates = getSelectedDates();
+  const startDate = dates.startDate;
+  const endDate = dates.endDate;
+
+  if (
+    !name ||
+    !phone ||
+    !eventType ||
+    !duration ||
+    !location ||
+    !startDate ||
+    !endDate
+  ) {
+    alert("Please complete all required fields.");
+    return;
+  }
+
+  if (startDate < today || endDate < today) {
+    alert("Please select a future booking date.");
+    return;
+  }
+
+  if (endDate < startDate) {
+    alert(
+      "The end date must be the same as or later than the start date."
+    );
+    return;
+  }
+
+  const originalButtonText = submitButton.textContent;
+
+  submitButton.disabled = true;
+  submitButton.textContent = "CHECKING AVAILABILITY...";
+
+  try {
+
+    const availabilityResult = await supabaseClient.rpc(
+      "check_booking_availability",
+      {
+        p_start_date: startDate,
+        p_end_date: endDate
+      }
+    );
+
+    if (availabilityResult.error) {
+      console.error(
+        "Availability error:",
+        availabilityResult.error
+      );
+
+      throw new Error(
+        "We couldn't check date availability. Please try again."
+      );
+    }
+
+    if (availabilityResult.data !== true) {
+      showAvailabilityMessage(
+        "Sorry! This date is already booked off. Please select another date.",
+        "unavailable"
+      );
+
+      alert(
+        "Sorry! This date is already booked off. Please select another date."
+      );
+
+      submitButton.disabled = false;
+      submitButton.textContent = originalButtonText;
+      return;
+    }
+
+    submitButton.textContent = "SUBMITTING ENQUIRY...";
+
+    const submissionResult = await supabaseClient.rpc(
+      "submit_booking_enquiry",
+      {
+        p_client_name: name,
+        p_client_phone: phone,
+        p_event_type: eventType,
+        p_start_date: startDate,
+        p_end_date: endDate,
+        p_event_location: location,
+        p_additional_info: message || null,
+        p_client_email: null
+      }
+    );
+
+    if (submissionResult.error) {
+      console.error(
+        "Booking submission error:",
+        submissionResult.error
+      );
+
+      const errorMessage =
+        submissionResult.error.message || "";
+
+      if (
+        errorMessage.toLowerCase().includes("already booked") ||
+        errorMessage.toLowerCase().includes("overlap")
+      ) {
+        showAvailabilityMessage(
+          "Sorry! This date is already booked off. Please select another date.",
+          "unavailable"
+        );
+
+        alert(
+          "Sorry! This date is already booked off. Please select another date."
+        );
+
+        submitButton.disabled = false;
+        submitButton.textContent = originalButtonText;
+        return;
+      }
+
+      throw new Error(
+        "Your enquiry could not be saved. Please try again or contact us directly on WhatsApp."
+      );
+    }
+
+    let dateDetails;
+
+    if (duration === "More than one day") {
+      dateDetails =
+        "From: " + startDate + "\n" +
+        "To: " + endDate;
+    } else {
+      dateDetails = "Date: " + startDate;
+    }
+
+    const bookingMessage =
+      "Hello NDINELAO MC SERVICES! I have submitted a booking enquiry.\n\n" +
+      "Name: " + name + "\n" +
+      "Phone: " + phone + "\n" +
+      "Event: " + eventType + "\n" +
+      "Booking duration: " + duration + "\n" +
+      dateDetails + "\n" +
+      "Location: " + location + "\n" +
+      "Additional information: " + (message || "None") + "\n\n" +
+      "Please let me know about the next steps. Thank you!";
+
+    const whatsappURL =
+      "https://wa.me/" +
+      WHATSAPP_NUMBER +
+      "?text=" +
+      encodeURIComponent(bookingMessage);
+
+    alert(
+      "Your booking enquiry has been submitted successfully!\n\nYour request is now pending approval. WhatsApp will open so you can also send your enquiry directly."
+    );
+
+    window.location.href = whatsappURL;
+
+  } catch (error) {
+    console.error("Booking process error:", error);
+
+    alert(
+      error.message ||
+      "Your request could not be submitted. Please try again or contact us directly on WhatsApp."
+    );
+
+    submitButton.disabled = false;
+    submitButton.textContent = originalButtonText;
+  }
+
+});
+
+/* =========================================
+   GALLERY MORE PHOTOS
+========================================= */
+
+const galleryMoreButton =
+  document.getElementById("galleryMoreButton");
+
+const galleryGrid =
+  document.querySelector(".gallery-grid");
+
+galleryMoreButton.addEventListener("click", function() {
+  const expanded =
+    galleryGrid.classList.toggle("expanded");
+
+  galleryMoreButton.textContent =
+    expanded ? "SHOW LESS" : "VIEW MORE PHOTOS";
+});
+
+/* =========================================
+   GALLERY LIGHTBOX
+========================================= */
+
+const galleryImages =
+  document.querySelectorAll(".gallery-grid img");
+
+const lightbox =
+  document.getElementById("lightbox");
+
+const lightboxImage =
+  document.getElementById("lightboxImage");
+
+const lightboxClose =
+  document.getElementById("lightboxClose");
+
+galleryImages.forEach(function(image) {
+  image.addEventListener("click", function() {
+    lightboxImage.src = image.src;
+    lightbox.classList.add("active");
+  });
+});
+
+lightboxClose.addEventListener("click", function() {
+  lightbox.classList.remove("active");
+});
+
+lightbox.addEventListener("click", function(e) {
+  if (e.target === lightbox) {
+    lightbox.classList.remove("active");
+  }
+});
+
+/* =========================================
+   KEYBOARD CONTROLS
+========================================= */
+
+document.addEventListener("keydown", function(e) {
+  if (e.key === "Escape") {
+    lightbox.classList.remove("active");
+    closeBookingModal();
+  }
+});
+
+</script>
+
+</body>
+</html>

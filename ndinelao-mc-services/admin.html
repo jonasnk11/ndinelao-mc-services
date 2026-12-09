@@ -1,0 +1,2628 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NDINELAO MC SERVICES | Admin Dashboard</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --red:#d71920;
+  --red-dark:#b91219;
+  --green:#16834a;
+  --amber:#b7791f;
+  --danger:#c53030;
+  --sidebar:#171719;
+  --bg:#f5f6f8;
+  --surface:#ffffff;
+  --surface-soft:#fafafa;
+  --ink:#171717;
+  --muted:#777777;
+  --border:#e9e9ed;
+  --line:#f0f0f1;
+  --input:#fafafa;
+  --shadow:0 15px 45px rgba(0,0,0,.12);
+}
+
+html[data-theme="dark"] {
+  color-scheme:dark;
+  --bg:#111214;
+  --surface:#1b1d20;
+  --surface-soft:#22252a;
+  --ink:#f1f1f2;
+  --muted:#a2a5ab;
+  --border:#34373d;
+  --line:#303238;
+  --input:#25282d;
+  --shadow:0 15px 45px rgba(0,0,0,.4);
+}
+
+@media(prefers-color-scheme:dark) {
+  html[data-theme="system"] {
+    color-scheme:dark;
+    --bg:#111214;
+    --surface:#1b1d20;
+    --surface-soft:#22252a;
+    --ink:#f1f1f2;
+    --muted:#a2a5ab;
+    --border:#34373d;
+    --line:#303238;
+    --input:#25282d;
+    --shadow:0 15px 45px rgba(0,0,0,.4);
+  }
+}
+
+@media(prefers-color-scheme:light) {
+  html[data-theme="system"] {
+    color-scheme:light;
+  }
+}
+
+* {box-sizing:border-box}
+
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:"DM Sans",sans-serif;
+  transition:background .2s,color .2s;
+}
+
+button,input,select,textarea {font:inherit}
+button {cursor:pointer}
+.hidden {display:none!important}
+
+/* LOGIN */
+
+#loginScreen {
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+  background:radial-gradient(circle at 15% 20%,#4b1719,transparent 35%),#151515;
+}
+
+.login-card {
+  width:100%;
+  max-width:420px;
+  background:#fff;
+  color:#171717;
+  padding:38px;
+  border-radius:18px;
+  box-shadow:0 25px 80px #0005;
+}
+
+.login-logo {
+  width:54px;
+  height:54px;
+  background:var(--red);
+  color:white;
+  border-radius:14px;
+  display:grid;
+  place-items:center;
+  font-size:25px;
+  font-weight:800;
+  margin-bottom:22px;
+}
+
+.login-card h1 {
+  font-family:Manrope,sans-serif;
+  font-size:25px;
+  margin:0 0 7px;
+}
+
+.login-card p {color:#777;font-size:14px}
+
+.login-card label {
+  display:block;
+  font-size:13px;
+  font-weight:700;
+  margin:19px 0 7px;
+}
+
+.login-card input {
+  width:100%;
+  padding:13px;
+  border:1px solid #ddd;
+  border-radius:8px;
+  outline:none;
+  color:#171717;
+  background:white;
+}
+
+.login-card input:focus {border-color:var(--red)}
+
+.login-button {
+  width:100%;
+  padding:14px;
+  margin-top:22px;
+  border:0;
+  border-radius:8px;
+  color:white;
+  background:var(--red);
+  font-weight:800;
+}
+
+#loginMessage {
+  color:#c53030;
+  font-size:13px;
+  margin-top:12px;
+}
+
+/* APP LAYOUT */
+
+#app {display:none;min-height:100vh}
+
+.sidebar {
+  width:250px;
+  position:fixed;
+  inset:0 auto 0 0;
+  background:var(--sidebar);
+  color:white;
+  padding:25px 17px;
+  display:flex;
+  flex-direction:column;
+  z-index:20;
+  overflow-y:auto;
+}
+
+.brand {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:3px 8px 28px;
+  border-bottom:1px solid #ffffff16;
+}
+
+.brand-icon {
+  width:43px;
+  height:43px;
+  background:var(--red);
+  border-radius:11px;
+  display:grid;
+  place-items:center;
+  font-size:21px;
+  font-weight:800;
+}
+
+.brand-name {
+  font-family:Manrope,sans-serif;
+  font-weight:800;
+  font-size:14px;
+  line-height:1.4;
+}
+
+.brand-name small {
+  display:block;
+  color:#aaa;
+  font-size:10px;
+  letter-spacing:1.2px;
+}
+
+.nav-label {
+  font-size:10px;
+  color:#85858a;
+  letter-spacing:1.4px;
+  font-weight:800;
+  padding:26px 12px 11px;
+}
+
+.nav-link {
+  width:100%;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:12px;
+  margin-bottom:5px;
+  border:0;
+  border-radius:8px;
+  background:transparent;
+  color:#c3c3c7;
+  text-align:left;
+  font-size:13px;
+  font-weight:600;
+  transition:.2s;
+}
+
+.nav-link:hover,.nav-link.active {
+  color:white;
+  background:#ffffff13;
+}
+
+.nav-link.active {border-left:3px solid var(--red)}
+.nav-icon {width:19px;text-align:center;font-size:16px}
+
+.nav-count {
+  margin-left:auto;
+  background:var(--red);
+  color:white;
+  font-size:10px;
+  padding:3px 7px;
+  border-radius:20px;
+}
+
+.sidebar-bottom {
+  margin-top:auto;
+  border-top:1px solid #ffffff16;
+  padding-top:17px;
+}
+
+.theme-setting {
+  padding:12px 7px 16px;
+  border-bottom:1px solid #ffffff16;
+  margin-bottom:12px;
+}
+
+.theme-setting label {
+  display:block;
+  color:#aaa;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:1px;
+  margin-bottom:8px;
+}
+
+.theme-setting select {
+  width:100%;
+  color:white;
+  background:#29292d;
+  border:1px solid #44444a;
+  border-radius:8px;
+  padding:10px;
+  outline:none;
+  font-size:12px;
+}
+
+.admin-profile {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:10px 6px;
+}
+
+.profile-circle {
+  width:36px;
+  height:36px;
+  background:#39393d;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  font-weight:800;
+}
+
+.profile-text {font-size:12px;font-weight:700}
+.profile-text small {
+  display:block;
+  color:#999;
+  font-weight:400;
+  margin-top:3px;
+}
+
+.logout-link {
+  width:100%;
+  background:transparent;
+  color:#ccc;
+  border:0;
+  padding:12px 8px;
+  text-align:left;
+  font-size:13px;
+}
+
+.logout-link:hover {color:white}
+
+/* MAIN */
+
+.main {
+  margin-left:250px;
+  min-height:100vh;
+  padding:28px 35px 50px;
+  max-width:1700px;
+}
+
+.topbar {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  margin-bottom:30px;
+}
+
+.breadcrumb {color:var(--muted);font-size:12px}
+
+.topbar-right {
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.today-label {color:var(--muted);font-size:12px}
+
+.notification {
+  width:39px;
+  height:39px;
+  background:var(--surface);
+  color:var(--ink);
+  border:1px solid var(--border);
+  border-radius:10px;
+  position:relative;
+  display:grid;
+  place-items:center;
+  font-size:17px;
+}
+
+.notification-dot {
+  width:8px;
+  height:8px;
+  position:absolute;
+  top:7px;
+  right:7px;
+  border-radius:50%;
+  background:var(--red);
+}
+
+.page-heading {
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-end;
+  gap:15px;
+  margin-bottom:25px;
+}
+
+.page-heading h1 {
+  font-family:Manrope,sans-serif;
+  font-size:clamp(24px,3vw,32px);
+  margin:0 0 6px;
+  letter-spacing:-1px;
+}
+
+.page-heading p {color:var(--muted);margin:0;font-size:13px}
+
+.primary-btn {
+  background:var(--red);
+  color:white;
+  border:0;
+  border-radius:8px;
+  padding:11px 16px;
+  font-weight:700;
+  font-size:12px;
+}
+
+.primary-btn:hover {background:var(--red-dark)}
+.primary-btn:disabled {opacity:.6;cursor:not-allowed}
+
+.secondary-btn {
+  background:var(--surface);
+  color:var(--ink);
+  border:1px solid var(--border);
+  border-radius:8px;
+  padding:10px 14px;
+  font-size:12px;
+  font-weight:700;
+}
+
+/* STATISTICS */
+
+.stats-grid {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:15px;
+  margin-bottom:27px;
+}
+
+.stat-card {
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:19px;
+}
+
+.stat-top {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  color:var(--muted);
+  font-size:12px;
+  font-weight:600;
+}
+
+.stat-icon {
+  width:35px;
+  height:35px;
+  border-radius:9px;
+  background:#f8eeee;
+  display:grid;
+  place-items:center;
+  font-size:16px;
+  color:#171717;
+}
+
+.stat-number {
+  font-family:Manrope,sans-serif;
+  font-size:29px;
+  font-weight:800;
+  margin-top:13px;
+}
+
+.stat-description {font-size:11px;color:var(--muted);margin-top:3px}
+
+/* SECTIONS */
+
+.section {
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:13px;
+  padding:22px;
+  margin-bottom:24px;
+}
+
+.section-heading {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  margin-bottom:18px;
+}
+
+.section-heading h2 {
+  font-family:Manrope,sans-serif;
+  font-size:17px;
+  margin:0;
+}
+
+.section-heading p {color:var(--muted);font-size:11px;margin:5px 0 0}
+
+/* WEEKLY EVENTS */
+
+.week-controls {display:flex;align-items:center;gap:8px}
+
+.week-controls button {
+  width:32px;
+  height:32px;
+  color:var(--ink);
+  background:var(--surface-soft);
+  border:1px solid var(--border);
+  border-radius:7px;
+}
+
+.week-range {
+  font-size:12px;
+  font-weight:700;
+  min-width:145px;
+  text-align:center;
+}
+
+.agenda-list {display:flex;flex-direction:column;gap:10px}
+
+.agenda-day {
+  display:grid;
+  grid-template-columns:105px 1fr;
+  gap:15px;
+  padding:13px 0;
+  border-bottom:1px solid var(--line);
+}
+
+.agenda-day:last-child {border-bottom:0}
+
+.day-label {font-size:12px;font-weight:800}
+.day-label small {
+  display:block;
+  color:var(--muted);
+  font-size:10px;
+  font-weight:500;
+  margin-top:4px;
+}
+.day-label.today {color:var(--red)}
+
+.day-events {display:flex;flex-direction:column;gap:7px}
+
+.event-item {
+  background:var(--surface-soft);
+  border:1px solid var(--border);
+  border-left:3px solid var(--green);
+  border-radius:7px;
+  padding:10px 12px;
+  cursor:pointer;
+  transition:.2s;
+}
+
+.event-item:hover {filter:brightness(.97);transform:translateX(2px)}
+.event-item strong {font-size:12px;display:block}
+.event-item span {display:block;color:var(--muted);font-size:10px;margin-top:4px}
+.event-empty {color:var(--muted);font-size:11px;padding:7px 0}
+.weekly-footer {color:var(--muted);font-size:11px;margin-top:15px}
+
+/* BOOKING LIST */
+
+.booking-toolbar {
+  display:flex;
+  gap:10px;
+  margin-bottom:17px;
+  flex-wrap:wrap;
+}
+
+.search-box {flex:1;min-width:180px}
+
+.search-box input,.filter-select {
+  width:100%;
+  border:1px solid var(--border);
+  background:var(--input);
+  color:var(--ink);
+  border-radius:8px;
+  padding:11px 12px;
+  outline:none;
+  font-size:12px;
+}
+
+.search-box input:focus,.filter-select:focus {border-color:var(--red)}
+.filter-select {width:auto;min-width:145px}
+
+.booking-table-wrap {overflow-x:auto}
+
+.booking-table {
+  width:100%;
+  border-collapse:collapse;
+  min-width:620px;
+}
+
+.booking-table th {
+  text-align:left;
+  color:var(--muted);
+  font-size:10px;
+  letter-spacing:.7px;
+  text-transform:uppercase;
+  padding:12px 10px;
+  border-bottom:1px solid var(--border);
+}
+
+.booking-table td {
+  padding:15px 10px;
+  border-bottom:1px solid var(--line);
+  font-size:12px;
+}
+
+.booking-table tr:last-child td {border-bottom:0}
+.booking-table tbody tr {cursor:pointer}
+.booking-table tbody tr:hover {background:var(--surface-soft)}
+
+.client-name {font-weight:800}
+.client-phone {color:var(--muted);font-size:10px;margin-top:4px}
+
+.status {
+  display:inline-flex;
+  align-items:center;
+  border-radius:30px;
+  padding:5px 9px;
+  font-size:9px;
+  font-weight:800;
+  text-transform:uppercase;
+}
+
+.status-pending {background:#fff5dc;color:#a36b00}
+.status-confirmed {background:#e5f6ec;color:#167b43}
+.status-cancelled {background:#fdeaea;color:#bb3333}
+.status-declined {background:#eeeeef;color:#666}
+
+.view-button {
+  border:0;
+  background:transparent;
+  color:var(--red);
+  font-weight:800;
+  font-size:11px;
+}
+
+.empty-state {
+  text-align:center;
+  color:var(--muted);
+  font-size:13px;
+  padding:35px 10px;
+}
+
+/* MODALS */
+
+.modal-overlay {
+  position:fixed;
+  inset:0;
+  background:#111b;
+  z-index:100;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:18px;
+}
+
+.modal-overlay.open {display:flex}
+
+.modal {
+  width:100%;
+  max-width:570px;
+  max-height:90vh;
+  overflow-y:auto;
+  background:var(--surface);
+  color:var(--ink);
+  border:1px solid var(--border);
+  border-radius:15px;
+  padding:25px;
+  box-shadow:var(--shadow);
+}
+
+.modal-top {
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:15px;
+  padding-bottom:18px;
+  border-bottom:1px solid var(--border);
+}
+
+.modal-top h2 {
+  font-family:Manrope,sans-serif;
+  margin:0 0 7px;
+  font-size:21px;
+}
+
+.modal-top p {color:var(--muted);font-size:11px;margin:0}
+
+.close-modal {
+  border:0;
+  background:var(--surface-soft);
+  color:var(--ink);
+  border-radius:8px;
+  width:34px;
+  height:34px;
+  font-size:18px;
+}
+
+.details-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  padding:21px 0;
+}
+
+.detail-block {margin-top:17px}
+.detail-label {color:var(--muted);font-size:10px;margin-bottom:5px}
+.detail-value {font-size:13px;font-weight:700;overflow-wrap:anywhere}
+.detail-block .detail-value {font-weight:500;line-height:1.6}
+
+.modal-actions {
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  border-top:1px solid var(--border);
+  padding-top:19px;
+  margin-top:20px;
+}
+
+.action-button {
+  border:0;
+  border-radius:7px;
+  padding:11px 13px;
+  color:white;
+  font-size:11px;
+  font-weight:800;
+}
+
+.action-approve {background:var(--green)}
+.action-decline {background:#8e3030}
+.action-cancel {background:#555}
+.action-delete {background:#b42323}
+.action-close {background:#eee;color:#333}
+
+.modal-message {font-size:12px;color:var(--red);margin-top:13px}
+
+/* FORMS */
+
+.form-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:14px;
+  padding-top:18px;
+}
+
+.form-field {min-width:0}
+.form-field.full {grid-column:1/-1}
+
+.form-field label {
+  display:block;
+  color:var(--muted);
+  font-size:11px;
+  font-weight:700;
+  margin-bottom:7px;
+}
+
+.form-field input,
+.form-field select,
+.form-field textarea {
+  width:100%;
+  padding:11px 12px;
+  border:1px solid var(--border);
+  border-radius:8px;
+  background:var(--input);
+  color:var(--ink);
+  outline:none;
+  font-size:12px;
+}
+
+.form-field textarea {min-height:85px;resize:vertical}
+.form-field input:focus,.form-field select:focus,.form-field textarea:focus {border-color:var(--red)}
+
+.form-note {
+  color:var(--muted);
+  font-size:10px;
+  line-height:1.5;
+  margin-top:12px;
+}
+
+.form-actions {
+  display:flex;
+  justify-content:flex-end;
+  gap:9px;
+  flex-wrap:wrap;
+  border-top:1px solid var(--border);
+  padding-top:18px;
+  margin-top:20px;
+}
+
+/* NOTIFICATIONS */
+
+.notification-panel {
+  position:fixed;
+  right:25px;
+  top:78px;
+  width:min(340px,calc(100vw - 30px));
+  background:var(--surface);
+  color:var(--ink);
+  border:1px solid var(--border);
+  box-shadow:var(--shadow);
+  border-radius:12px;
+  z-index:80;
+  padding:17px;
+  display:none;
+}
+
+.notification-panel.open {display:block}
+.notification-panel h3 {font-size:14px;margin:0 0 12px}
+.notification-entry {padding:10px 0;border-top:1px solid var(--border);font-size:12px}
+.notification-entry small {display:block;color:var(--muted);margin-top:4px}
+
+/* DEVICES & SECURITY */
+
+.security-alert {
+  background:rgba(215,25,32,.08);
+  border:1px solid rgba(215,25,32,.25);
+  color:var(--ink);
+  padding:14px;
+  border-radius:9px;
+  font-size:12px;
+  line-height:1.6;
+}
+
+.device-current {
+  color:var(--green);
+  font-weight:800;
+  font-size:11px;
+}
+
+.device-previous {
+  color:var(--muted);
+  font-size:11px;
+}
+
+/* MOBILE SIDEBAR BACKDROP */
+
+#sidebarBackdrop {
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:15;
+  background:rgba(0,0,0,.42);
+  backdrop-filter:blur(5px);
+  -webkit-backdrop-filter:blur(5px);
+  opacity:0;
+  transition:opacity .25s ease;
+}
+
+#sidebarBackdrop.active {
+  display:block;
+  opacity:1;
+}
+
+/* MOBILE */
+
+.mobile-menu {
+  display:none;
+  border:0;
+  color:var(--ink);
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:8px;
+  width:38px;
+  height:38px;
+}
+
+@media(max-width:950px) {
+  .stats-grid {grid-template-columns:repeat(2,1fr)}
+  .main {padding:23px}
+}
+
+@media(max-width:700px) {
+  .sidebar {
+    transform:translateX(-100%);
+    transition:transform .25s ease;
+    z-index:20;
+  }
+
+  .sidebar.mobile-open {transform:translateX(0)}
+
+  #sidebarBackdrop.active {display:block}
+
+  .main {margin-left:0;padding:17px 14px 40px}
+  .mobile-menu {display:grid;place-items:center}
+  .topbar {margin-bottom:23px}
+  .today-label {display:none}
+  .page-heading {align-items:flex-start}
+  .page-heading .primary-btn {padding:10px;font-size:10px}
+  .section {padding:16px}
+  .agenda-day {grid-template-columns:75px 1fr;gap:8px}
+  .week-range {min-width:115px;font-size:10px}
+  .modal {padding:18px}
+
+  input,select,textarea {
+    font-size:16px!important;
+  }
+
+  .login-card input {
+    font-size:16px!important;
+  }
+}
+
+@media(max-width:400px) {
+  .stats-grid {gap:9px}
+  .stat-card {padding:13px}
+  .stat-number {font-size:24px}
+  .details-grid,.form-grid {grid-template-columns:1fr}
+  .form-field.full {grid-column:auto}
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+
+<div id="loginScreen">
+  <div class="login-card">
+    <div class="login-logo">N</div>
+    <h1>Welcome back.</h1>
+    <p>Sign in to manage NDINELAO MC SERVICES bookings.</p>
+
+    <form id="loginForm">
+      <label>Email address</label>
+      <input type="email" id="email" required autocomplete="username">
+
+      <label>Password</label>
+      <input type="password" id="password" required autocomplete="current-password">
+
+      <button class="login-button" id="loginButton" type="submit">Sign In to Dashboard</button>
+    </form>
+
+    <div id="loginMessage"></div>
+  </div>
+</div>
+
+<!-- APPLICATION -->
+
+<div id="app">
+
+  <div id="sidebarBackdrop" aria-hidden="true"></div>
+
+  <aside class="sidebar" id="sidebar">
+
+    <div class="brand">
+      <div class="brand-icon">N</div>
+      <div class="brand-name">NDINELAO<small>MC SERVICES</small></div>
+    </div>
+
+    <div class="nav-label">WORKSPACE</div>
+
+    <button class="nav-link active" data-section="overview">
+      <span class="nav-icon">▦</span> Overview
+    </button>
+
+    <button class="nav-link" data-section="weekly">
+      <span class="nav-icon">▤</span> Weekly Events
+    </button>
+
+    <button class="nav-link" data-section="bookings">
+      <span class="nav-icon">▣</span> All Bookings
+      <span class="nav-count hidden" id="pendingNavCount">0</span>
+    </button>
+
+    <div class="nav-label">ACCOUNT</div>
+
+    <button class="nav-link" data-section="security">
+      <span class="nav-icon">⌑</span> Devices & Security
+    </button>
+
+    <button class="nav-link" id="refreshNavigation">
+      <span class="nav-icon">↻</span> Refresh Data
+    </button>
+
+    <div class="sidebar-bottom">
+
+      <div class="theme-setting">
+        <label for="themeSelect">APPEARANCE</label>
+        <select id="themeSelect">
+          <option value="system">System default</option>
+          <option value="light">Light mode</option>
+          <option value="dark">Dark mode</option>
+        </select>
+      </div>
+
+      <div class="admin-profile">
+        <div class="profile-circle">A</div>
+        <div class="profile-text">Administrator<small>Booking management</small></div>
+      </div>
+
+      <button class="logout-link" id="logoutButton">↪ &nbsp; Log out</button>
+    </div>
+  </aside>
+
+  <main class="main">
+
+    <div class="topbar">
+      <div style="display:flex;align-items:center;gap:12px">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Open menu">☰</button>
+        <div class="breadcrumb">Workspace / <strong id="breadcrumb">Overview</strong></div>
+      </div>
+
+      <div class="topbar-right">
+        <span class="today-label" id="todayLabel"></span>
+        <button class="notification" id="notificationButton" title="Notifications">
+          ♧
+          <span class="notification-dot hidden" id="notificationDot"></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- OVERVIEW -->
+
+    <section id="overviewSection">
+
+      <div class="page-heading">
+        <div>
+          <h1 id="welcomeHeading">Good day.</h1>
+          <p>Here's what's happening with your bookings.</p>
+        </div>
+
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="secondary-btn" id="overviewRefresh">↻ Refresh</button>
+          <button class="primary-btn" id="addBookingButton">＋ Add booking</button>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+
+        <div class="stat-card">
+          <div class="stat-top">Total bookings <div class="stat-icon">▣</div></div>
+          <div class="stat-number" id="totalCount">—</div>
+          <div class="stat-description">All booking records</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-top">Pending <div class="stat-icon">◷</div></div>
+          <div class="stat-number" id="pendingCount">—</div>
+          <div class="stat-description">Awaiting your approval</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-top">Confirmed <div class="stat-icon">✓</div></div>
+          <div class="stat-number" id="confirmedCount">—</div>
+          <div class="stat-description">Approved bookings</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-top">Cancelled <div class="stat-icon">×</div></div>
+          <div class="stat-number" id="cancelledCount">—</div>
+          <div class="stat-description">Cancelled bookings</div>
+        </div>
+
+      </div>
+
+      <div class="section" id="weeklySection">
+
+        <div class="section-heading">
+          <div>
+            <h2>This week's events</h2>
+            <p>Your confirmed event schedule</p>
+          </div>
+
+          <div class="week-controls">
+            <button id="previousWeek">‹</button>
+            <div class="week-range" id="weekRange"></div>
+            <button id="nextWeek">›</button>
+            <button id="currentWeek">Today</button>
+          </div>
+        </div>
+
+        <div class="agenda-list" id="agendaList">
+          <div class="empty-state">Loading weekly events...</div>
+        </div>
+
+        <div class="weekly-footer" id="weeklyFooter"></div>
+      </div>
+
+      <div class="section">
+        <div class="section-heading">
+          <div>
+            <h2>Recent bookings</h2>
+            <p>Your latest booking enquiries</p>
+          </div>
+          <button class="secondary-btn" id="viewAllBookings">View all →</button>
+        </div>
+
+        <div class="booking-table-wrap">
+          <table class="booking-table">
+            <thead>
+              <tr><th>Client</th><th>Event</th><th>Date</th><th>Status</th><th></th></tr>
+            </thead>
+            <tbody id="recentBookings"></tbody>
+          </table>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ALL BOOKINGS -->
+
+    <section id="bookingsSection" class="hidden">
+
+      <div class="page-heading">
+        <div>
+          <h1>All bookings</h1>
+          <p>Manage and review all booking enquiries.</p>
+        </div>
+
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="secondary-btn" id="bookingRefresh">↻ Refresh</button>
+          <button class="primary-btn" id="addBookingButton2">＋ Add booking</button>
+        </div>
+      </div>
+
+      <div class="section">
+
+        <div class="booking-toolbar">
+          <div class="search-box">
+            <input type="search" id="searchInput" placeholder="Search name, phone or event...">
+          </div>
+
+          <select class="filter-select" id="statusFilter">
+            <option value="all">All statuses</option>
+            <option value="pending">Pending</option>
+            <option value="confirmed">Confirmed</option>
+            <option value="declined">Declined</option>
+            <option value="cancelled">Cancelled</option>
+          </select>
+        </div>
+
+        <div class="booking-table-wrap">
+          <table class="booking-table">
+            <thead>
+              <tr>
+                <th>Client</th><th>Event</th><th>Event date</th>
+                <th>Source</th><th>Received</th><th>Status</th><th>Details</th>
+              </tr>
+            </thead>
+            <tbody id="allBookings"></tbody>
+          </table>
+        </div>
+
+        <div id="bookingEmpty" class="empty-state hidden">No bookings found.</div>
+      </div>
+
+    </section>
+
+    <!-- DEVICES & SECURITY -->
+
+    <section id="securitySection" class="hidden">
+
+      <div class="page-heading">
+        <div>
+          <h1>Devices & Security</h1>
+          <p>Review devices that have accessed this dashboard.</p>
+        </div>
+
+        <button class="secondary-btn" id="refreshDevices">↻ Refresh</button>
+      </div>
+
+      <div class="section">
+        <div class="section-heading">
+          <div>
+            <h2>Security alert</h2>
+            <p id="securityAlertText">No new device alerts.</p>
+          </div>
+        </div>
+
+        <div id="securityAlert" class="security-alert hidden"></div>
+      </div>
+
+      <div class="section">
+        <div class="section-heading">
+          <div>
+            <h2>Device activity</h2>
+            <p>Devices previously used to access this dashboard.</p>
+          </div>
+
+          <span class="status status-confirmed">Tracking enabled</span>
+        </div>
+
+        <div class="booking-table-wrap">
+          <table class="booking-table">
+            <thead>
+              <tr>
+                <th>Device</th>
+                <th>Browser</th>
+                <th>First seen</th>
+                <th>Last active</th>
+                <th>Session</th>
+              </tr>
+            </thead>
+
+            <tbody id="deviceList">
+              <tr>
+                <td colspan="5" class="empty-state">Loading devices...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="form-note">
+          Last active shows the last time this dashboard recorded activity from a device.
+          It does not guarantee that the device is currently signed in.
+        </p>
+      </div>
+
+      <div class="section">
+        <div class="section-heading">
+          <div>
+            <h2>Sign out other devices</h2>
+            <p>Revoke other login sessions while keeping this browser signed in.</p>
+          </div>
+        </div>
+
+        <button class="primary-btn" id="signOutOthersButton">
+          Sign out all other devices
+        </button>
+
+        <div id="deviceActionMessage" class="modal-message"></div>
+
+        <p class="form-note">
+          Other devices may retain access until their existing access tokens expire.
+          They will not be able to refresh their revoked sessions.
+        </p>
+      </div>
+
+    </section>
+
+  </main>
+</div>
+
+<!-- NOTIFICATIONS -->
+
+<div class="notification-panel" id="notificationPanel">
+  <h3>Booking notifications</h3>
+  <div id="notificationList"></div>
+</div>
+
+<!-- BOOKING DETAILS MODAL -->
+
+<div class="modal-overlay" id="bookingModal">
+  <div class="modal">
+    <div class="modal-top">
+      <div>
+        <h2 id="modalClientName">Booking details</h2>
+        <p id="modalReceived"></p>
+      </div>
+      <button class="close-modal" id="closeModal">×</button>
+    </div>
+
+    <div id="modalDetails"></div>
+    <div class="modal-actions" id="modalActions"></div>
+    <div class="modal-message" id="modalMessage"></div>
+  </div>
+</div>
+
+<!-- ADD BOOKING MODAL -->
+
+<div class="modal-overlay" id="addBookingModal">
+  <div class="modal">
+
+    <div class="modal-top">
+      <div>
+        <h2>Add a booking</h2>
+        <p>Enter the details of a booking received outside the website.</p>
+      </div>
+      <button class="close-modal" id="closeAddBooking">×</button>
+    </div>
+
+    <form id="manualBookingForm">
+
+      <div class="form-grid">
+
+        <div class="form-field">
+          <label for="manualClientName">Client full name *</label>
+          <input id="manualClientName" type="text" required maxlength="150" placeholder="Client's name">
+        </div>
+
+        <div class="form-field">
+          <label for="manualPhone">Phone number *</label>
+          <input id="manualPhone" type="tel" required maxlength="40" placeholder="+264 ...">
+        </div>
+
+        <div class="form-field full">
+          <label for="manualEmail">Email address (optional)</label>
+          <input id="manualEmail" type="email" maxlength="200" placeholder="client@example.com">
+        </div>
+
+        <div class="form-field">
+          <label for="manualEventType">Event type *</label>
+          <select id="manualEventType" required>
+            <option value="">Select event type</option>
+            <option>Wedding</option>
+            <option>Corporate Event</option>
+            <option>Beauty Pageant</option>
+            <option>Award Ceremony</option>
+            <option>School Gathering</option>
+            <option>Birthday Celebration</option>
+            <option>Conference</option>
+            <option>Other</option>
+          </select>
+        </div>
+
+        <div class="form-field">
+          <label for="manualLocation">Event location *</label>
+          <input id="manualLocation" type="text" required maxlength="200" placeholder="Venue / town">
+        </div>
+
+        <div class="form-field">
+          <label for="manualStartDate">Start date *</label>
+          <input id="manualStartDate" type="date" required>
+        </div>
+
+        <div class="form-field">
+          <label for="manualEndDate">End date *</label>
+          <input id="manualEndDate" type="date" required>
+        </div>
+
+        <div class="form-field">
+          <label for="manualSource">Booking source *</label>
+          <select id="manualSource" required>
+            <option value="WhatsApp">WhatsApp</option>
+            <option value="Instagram">Instagram</option>
+            <option value="Phone call">Phone call</option>
+            <option value="In person">In person</option>
+            <option value="Website">Website</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+
+        <div class="form-field">
+          <label for="manualStatus">Booking status *</label>
+          <select id="manualStatus" required>
+            <option value="confirmed">Confirmed</option>
+            <option value="pending">Pending</option>
+          </select>
+        </div>
+
+        <div class="form-field full">
+          <label for="manualNotes">Additional notes</label>
+          <textarea id="manualNotes" maxlength="3000" placeholder="Any extra information about this booking..."></textarea>
+        </div>
+
+      </div>
+
+      <div class="form-note">
+        Confirmed bookings will immediately block the selected dates on the public website. Pending bookings will not block dates until approved.
+      </div>
+
+      <div class="form-actions">
+        <button type="button" class="secondary-btn" id="cancelAddBooking">Cancel</button>
+        <button type="submit" class="primary-btn" id="saveManualBooking">Save booking</button>
+      </div>
+
+      <div class="modal-message" id="manualBookingMessage"></div>
+
+    </form>
+  </div>
+</div>
+
+<script>
+// --------------------------------------------------
+// SUPABASE CONNECTION
+// --------------------------------------------------
+
+const SUPABASE_URL = "https://wslhrpwjqqstlzupaigc.supabase.co";
+const SUPABASE_KEY = "sb_publishable_Mhlx-j_DoHWB-GqoZmqWVw_taE0B90V";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+// --------------------------------------------------
+// ELEMENTS AND STATE
+// --------------------------------------------------
+
+const loginScreen = document.getElementById("loginScreen");
+const loginForm = document.getElementById("loginForm");
+const loginMessage = document.getElementById("loginMessage");
+const loginButton = document.getElementById("loginButton");
+
+const app = document.getElementById("app");
+const sidebar = document.getElementById("sidebar");
+const sidebarBackdrop = document.getElementById("sidebarBackdrop");
+
+const totalCount = document.getElementById("totalCount");
+const pendingCount = document.getElementById("pendingCount");
+const confirmedCount = document.getElementById("confirmedCount");
+const cancelledCount = document.getElementById("cancelledCount");
+
+const allBookingsElement = document.getElementById("allBookings");
+const recentBookingsElement = document.getElementById("recentBookings");
+const agendaList = document.getElementById("agendaList");
+
+const bookingModal = document.getElementById("bookingModal");
+const modalDetails = document.getElementById("modalDetails");
+const modalActions = document.getElementById("modalActions");
+const modalMessage = document.getElementById("modalMessage");
+
+const addBookingModal = document.getElementById("addBookingModal");
+const manualBookingForm = document.getElementById("manualBookingForm");
+const manualBookingMessage = document.getElementById("manualBookingMessage");
+const saveManualBookingButton = document.getElementById("saveManualBooking");
+
+let bookings = [];
+let selectedBooking = null;
+let dashboardVisible = false;
+let latestLoadRequest = 0;
+let weekOffset = 0;
+
+// --------------------------------------------------
+// THEME SETTINGS
+// --------------------------------------------------
+
+const themeSelect = document.getElementById("themeSelect");
+
+function applyTheme(theme) {
+  const allowedThemes = ["light","dark","system"];
+  const selectedTheme = allowedThemes.includes(theme) ? theme : "system";
+
+  document.documentElement.setAttribute("data-theme",selectedTheme);
+  themeSelect.value = selectedTheme;
+
+  try {
+    localStorage.setItem("ndinelao-dashboard-theme",selectedTheme);
+  } catch (error) {
+    console.warn("Theme preference could not be saved.",error);
+  }
+}
+
+function loadTheme() {
+  let savedTheme = "system";
+
+  try {
+    savedTheme = localStorage.getItem("ndinelao-dashboard-theme") || "system";
+  } catch (error) {
+    console.warn("Theme preference could not be loaded.",error);
+  }
+
+  applyTheme(savedTheme);
+}
+
+themeSelect.addEventListener("change",() => {
+  applyTheme(themeSelect.value);
+});
+
+loadTheme();
+
+// --------------------------------------------------
+// DATE HELPERS
+// --------------------------------------------------
+
+function parseDate(value) {
+  const [year,month,day] = value.split("-").map(Number);
+  return new Date(year,month-1,day);
+}
+
+function formatDate(value,options = {
+  day:"numeric",
+  month:"short",
+  year:"numeric"
+}) {
+  if (!value) return "Not provided";
+  return parseDate(value).toLocaleDateString("en-GB",options);
+}
+
+function toISODate(date) {
+  const year = date.getFullYear();
+  const month = String(date.getMonth()+1).padStart(2,"0");
+  const day = String(date.getDate()).padStart(2,"0");
+  return `${year}-${month}-${day}`;
+}
+
+function addDays(date,amount) {
+  const result = new Date(date);
+  result.setDate(result.getDate()+amount);
+  return result;
+}
+
+function getMonday(date) {
+  const result = new Date(date);
+  result.setHours(0,0,0,0);
+  const day = result.getDay();
+  result.setDate(result.getDate()+(day===0?-6:1-day));
+  return result;
+}
+
+function getWeekDates() {
+  const monday = getMonday(new Date());
+  monday.setDate(monday.getDate()+weekOffset*7);
+  return Array.from({length:7},(_,i) => addDays(monday,i));
+}
+
+function isSameDay(a,b) {
+  return toISODate(a) === toISODate(b);
+}
+
+function todayISO() {
+  return toISODate(new Date());
+}
+
+// --------------------------------------------------
+// GREETING
+// --------------------------------------------------
+
+function setGreeting() {
+  const hour = new Date().getHours();
+  let greeting = "Good evening";
+
+  if (hour < 12) greeting = "Good morning";
+  else if (hour < 17) greeting = "Good afternoon";
+
+  document.getElementById("welcomeHeading").textContent = greeting + ".";
+
+  document.getElementById("todayLabel").textContent =
+    new Date().toLocaleDateString("en-GB",{
+      weekday:"long",
+      day:"numeric",
+      month:"long"
+    });
+}
+
+// --------------------------------------------------
+// AUTHENTICATION
+// --------------------------------------------------
+
+function showLogin() {
+  dashboardVisible = false;
+  deviceTrackingStarted = false;
+
+  if (deviceHeartbeat) {
+    clearInterval(deviceHeartbeat);
+    deviceHeartbeat = null;
+  }
+
+  currentDeviceId = null;
+
+  loginScreen.style.display = "flex";
+  app.style.display = "none";
+  latestLoadRequest++;
+  closeMobileSidebar();
+}
+
+function showDashboard() {
+  loginScreen.style.display = "none";
+  app.style.display = "block";
+  setGreeting();
+
+  if (!dashboardVisible) {
+    dashboardVisible = true;
+    loadBookings();
+    registerCurrentDevice();
+  }
+}
+
+loginForm.addEventListener("submit",async event => {
+  event.preventDefault();
+
+  loginButton.disabled = true;
+  loginMessage.textContent = "Signing in...";
+
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+
+  const {error} = await supabaseClient.auth.signInWithPassword({
+    email,
+    password
+  });
+
+  loginButton.disabled = false;
+
+  if (error) {
+    loginMessage.textContent = error.message;
+    return;
+  }
+
+  loginMessage.textContent = "";
+});
+
+document.getElementById("logoutButton").addEventListener("click",async () => {
+  const {error} = await supabaseClient.auth.signOut({
+    scope:"local"
+  });
+
+  if (error) alert("Could not log out: " + error.message);
+});
+
+supabaseClient.auth.onAuthStateChange((event,session) => {
+  if (session) showDashboard();
+  else showLogin();
+});
+
+(async () => {
+  const {data,error} = await supabaseClient.auth.getSession();
+
+  if (error) {
+    loginMessage.textContent = error.message;
+    return;
+  }
+
+  if (data.session) showDashboard();
+  else showLogin();
+})();
+
+// --------------------------------------------------
+// DEVICE SECURITY
+// --------------------------------------------------
+
+let currentDeviceId = null;
+let deviceHeartbeat = null;
+let deviceTrackingStarted = false;
+
+const deviceList = document.getElementById("deviceList");
+const securityAlert = document.getElementById("securityAlert");
+const securityAlertText = document.getElementById("securityAlertText");
+const deviceActionMessage = document.getElementById("deviceActionMessage");
+
+function getDeviceInformation() {
+  const ua = navigator.userAgent;
+
+  let browser = "Unknown browser";
+
+  if (ua.includes("Edg/")) browser = "Microsoft Edge";
+  else if (ua.includes("Chrome/")) browser = "Google Chrome";
+  else if (ua.includes("Firefox/")) browser = "Mozilla Firefox";
+  else if (ua.includes("Safari/")) browser = "Safari";
+
+  let platform = "Unknown device";
+
+  if (/iPhone/i.test(ua)) platform = "iPhone";
+  else if (/iPad/i.test(ua)) platform = "iPad";
+  else if (/Android/i.test(ua)) platform = "Android device";
+  else if (/Windows/i.test(ua)) platform = "Windows computer";
+  else if (/Macintosh|Mac OS/i.test(ua)) platform = "Mac computer";
+  else if (/Linux/i.test(ua)) platform = "Linux computer";
+
+  return {
+    browser,
+    platform,
+    deviceName:platform + " · " + browser
+  };
+}
+
+function getDeviceId() {
+  const storageKey = "ndinelao-admin-device-id";
+
+  try {
+    let id = localStorage.getItem(storageKey);
+
+    if (!id) {
+      id = crypto.randomUUID();
+      localStorage.setItem(storageKey,id);
+    }
+
+    return id;
+  } catch (error) {
+    console.error("Could not identify this device:",error);
+    return null;
+  }
+}
+
+function formatDeviceDate(value) {
+  if (!value) return "Unknown";
+
+  return new Date(value).toLocaleString("en-GB",{
+    day:"numeric",
+    month:"short",
+    year:"numeric",
+    hour:"2-digit",
+    minute:"2-digit"
+  });
+}
+
+async function registerCurrentDevice() {
+  if (deviceTrackingStarted) return;
+
+  const {data:{user},error:userError} =
+    await supabaseClient.auth.getUser();
+
+  if (userError || !user) return;
+
+  currentDeviceId = getDeviceId();
+
+  if (!currentDeviceId) return;
+
+  const info = getDeviceInformation();
+
+  const {data:existing,error:lookupError} = await supabaseClient
+    .from("admin_device_sessions")
+    .select("id,alert_seen_at")
+    .eq("user_id",user.id)
+    .eq("device_id",currentDeviceId)
+    .maybeSingle();
+
+  if (lookupError) {
+    console.error("Device lookup failed:",lookupError.message);
+    return;
+  }
+
+  if (!existing) {
+    const {error:insertError} = await supabaseClient
+      .from("admin_device_sessions")
+      .insert({
+        user_id:user.id,
+        device_id:currentDeviceId,
+        device_name:info.deviceName,
+        browser:info.browser,
+        platform:info.platform,
+        alert_seen_at:null
+      });
+
+    if (insertError) {
+      console.error("Device registration failed:",insertError.message);
+      return;
+    }
+
+    securityAlert.classList.remove("hidden");
+    securityAlert.textContent =
+      "A new device has accessed the NDINELAO MC SERVICES dashboard. " +
+      "If this was you, no action is needed. If you do not recognise this device, " +
+      "consider signing out other devices and changing your password.";
+
+    securityAlertText.textContent = "A new device was detected.";
+  } else {
+    await supabaseClient
+      .from("admin_device_sessions")
+      .update({
+        device_name:info.deviceName,
+        browser:info.browser,
+        platform:info.platform,
+        last_login_at:new Date().toISOString(),
+        last_seen:new Date().toISOString()
+      })
+      .eq("user_id",user.id)
+      .eq("device_id",currentDeviceId);
+  }
+
+  deviceTrackingStarted = true;
+
+  await updateDeviceActivity();
+  await loadDevices();
+
+  if (deviceHeartbeat) clearInterval(deviceHeartbeat);
+
+  deviceHeartbeat = setInterval(updateDeviceActivity,60000);
+}
+
+async function updateDeviceActivity() {
+  if (!currentDeviceId) return;
+
+  const {data:{user}} = await supabaseClient.auth.getUser();
+
+  if (!user) return;
+
+  const {error} = await supabaseClient
+    .from("admin_device_sessions")
+    .update({last_seen:new Date().toISOString()})
+    .eq("user_id",user.id)
+    .eq("device_id",currentDeviceId);
+
+  if (error) console.warn("Device activity update failed:",error.message);
+}
+
+async function loadDevices() {
+  const {data:{user},error:userError} =
+    await supabaseClient.auth.getUser();
+
+  if (userError || !user) return;
+
+  const {data,error} = await supabaseClient
+    .from("admin_device_sessions")
+    .select("id,device_id,device_name,browser,platform,first_seen,last_login_at,last_seen,alert_seen_at")
+    .eq("user_id",user.id)
+    .order("last_seen",{ascending:false});
+
+  if (error) {
+    deviceList.replaceChildren();
+
+    const row = document.createElement("tr");
+    const cell = document.createElement("td");
+
+    cell.colSpan = 5;
+    cell.className = "empty-state";
+    cell.textContent = "Could not load device activity.";
+
+    row.appendChild(cell);
+    deviceList.appendChild(row);
+
+    console.error(error.message);
+    return;
+  }
+
+  deviceList.replaceChildren();
+
+  if (!data || data.length === 0) {
+    const row = document.createElement("tr");
+    const cell = document.createElement("td");
+
+    cell.colSpan = 5;
+    cell.className = "empty-state";
+    cell.textContent = "No registered devices yet.";
+
+    row.appendChild(cell);
+    deviceList.appendChild(row);
+    return;
+  }
+
+  data.forEach(device => {
+    const row = document.createElement("tr");
+
+    const deviceCell = document.createElement("td");
+    deviceCell.textContent = device.device_name || "Unknown device";
+
+    const browserCell = document.createElement("td");
+    browserCell.textContent = device.browser || "Unknown";
+
+    const firstSeenCell = document.createElement("td");
+    firstSeenCell.textContent = formatDeviceDate(device.first_seen);
+
+    const lastSeenCell = document.createElement("td");
+    lastSeenCell.textContent = formatDeviceDate(device.last_seen);
+
+    const sessionCell = document.createElement("td");
+    const sessionLabel = document.createElement("span");
+
+    if (device.device_id === currentDeviceId) {
+      sessionLabel.className = "device-current";
+      sessionLabel.textContent = "This browser";
+    } else {
+      sessionLabel.className = "device-previous";
+      sessionLabel.textContent = "Other device";
+    }
+
+    sessionCell.appendChild(sessionLabel);
+
+    row.append(
+      deviceCell,
+      browserCell,
+      firstSeenCell,
+      lastSeenCell,
+      sessionCell
+    );
+
+    deviceList.appendChild(row);
+  });
+}
+
+document.getElementById("refreshDevices").addEventListener("click",loadDevices);
+
+document.getElementById("signOutOthersButton").addEventListener("click",async () => {
+  const confirmed = confirm(
+    "Sign out all other devices?\n\n" +
+    "This will revoke other login sessions while keeping this browser signed in."
+  );
+
+  if (!confirmed) return;
+
+  const button = document.getElementById("signOutOthersButton");
+
+  button.disabled = true;
+  button.textContent = "Signing out other devices...";
+  deviceActionMessage.textContent = "";
+
+  const {error} = await supabaseClient.auth.signOut({
+    scope:"others"
+  });
+
+  button.disabled = false;
+  button.textContent = "Sign out all other devices";
+
+  if (error) {
+    deviceActionMessage.textContent =
+      "Could not sign out other devices: " + error.message;
+    return;
+  }
+
+  const {data:{user}} = await supabaseClient.auth.getUser();
+
+  if (user) {
+    const {error:deleteError} = await supabaseClient
+      .from("admin_device_sessions")
+      .delete()
+      .eq("user_id",user.id)
+      .neq("device_id",currentDeviceId);
+
+    if (deleteError) {
+      console.warn("Could not clear old device records:",deleteError.message);
+    }
+  }
+
+  deviceActionMessage.textContent =
+    "The sign-out request for all other sessions was successful.";
+
+  await loadDevices();
+});
+
+document.addEventListener("visibilitychange",() => {
+  if (!document.hidden) updateDeviceActivity();
+});
+
+// --------------------------------------------------
+// LOAD BOOKINGS
+// --------------------------------------------------
+
+async function loadBookings() {
+  if (!dashboardVisible) return;
+
+  const requestId = ++latestLoadRequest;
+
+  document.getElementById("overviewRefresh").disabled = true;
+  document.getElementById("bookingRefresh").disabled = true;
+
+  const {data,error} = await supabaseClient
+    .from("bookings")
+    .select("id, client_name, client_phone, client_email, event_type, event_location, start_date, end_date, additional_info, status, created_at, booking_source")
+    .order("created_at",{ascending:false});
+
+  if (requestId !== latestLoadRequest) return;
+
+  document.getElementById("overviewRefresh").disabled = false;
+  document.getElementById("bookingRefresh").disabled = false;
+
+  if (error) {
+    alert("Could not load bookings: " + error.message);
+    return;
+  }
+
+  bookings = data || [];
+  renderDashboard();
+}
+
+// --------------------------------------------------
+// RENDER DASHBOARD
+// --------------------------------------------------
+
+function renderDashboard() {
+  renderStatistics();
+  renderWeeklyAgenda();
+  renderRecentBookings();
+  renderAllBookings();
+  renderNotifications();
+}
+
+function renderStatistics() {
+  totalCount.textContent = bookings.length;
+  pendingCount.textContent = bookings.filter(b => b.status==="pending").length;
+  confirmedCount.textContent = bookings.filter(b => b.status==="confirmed").length;
+  cancelledCount.textContent = bookings.filter(b => b.status==="cancelled").length;
+
+  const pending = bookings.filter(b => b.status==="pending").length;
+  const navCount = document.getElementById("pendingNavCount");
+
+  navCount.textContent = pending;
+  navCount.classList.toggle("hidden",pending===0);
+}
+
+// --------------------------------------------------
+// WEEKLY EVENTS
+// --------------------------------------------------
+
+function renderWeeklyAgenda() {
+  const days = getWeekDates();
+  const first = days[0];
+  const last = days[6];
+
+  document.getElementById("weekRange").textContent =
+    first.toLocaleDateString("en-GB",{day:"numeric",month:"short"}) +
+    " – " +
+    last.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"});
+
+  agendaList.replaceChildren();
+  let eventCount = 0;
+
+  days.forEach(day => {
+    const iso = toISODate(day);
+
+    const dayBookings = bookings.filter(booking =>
+      booking.status==="confirmed" &&
+      booking.start_date<=iso &&
+      booking.end_date>=iso
+    );
+
+    eventCount += dayBookings.length;
+
+    const dayRow = document.createElement("div");
+    dayRow.className = "agenda-day";
+
+    const label = document.createElement("div");
+    label.className = "day-label";
+
+    if (isSameDay(day,new Date())) label.classList.add("today");
+
+    const weekday = document.createElement("span");
+    weekday.textContent = day.toLocaleDateString("en-GB",{weekday:"long"});
+
+    const date = document.createElement("small");
+    date.textContent = day.toLocaleDateString("en-GB",{day:"numeric",month:"short"});
+
+    label.append(weekday,date);
+
+    const events = document.createElement("div");
+    events.className = "day-events";
+
+    if (!dayBookings.length) {
+      const empty = document.createElement("div");
+      empty.className = "event-empty";
+      empty.textContent = "No confirmed events";
+      events.appendChild(empty);
+    }
+
+    dayBookings.forEach(booking => {
+      const item = document.createElement("div");
+      item.className = "event-item";
+
+      const title = document.createElement("strong");
+      title.textContent = booking.event_type;
+
+      const details = document.createElement("span");
+      const continuation = booking.start_date!==iso ? " · Continues" : "";
+
+      details.textContent =
+        booking.client_name + " · " + booking.event_location + continuation;
+
+      item.append(title,details);
+      item.addEventListener("click",() => openBooking(booking.id));
+      events.appendChild(item);
+    });
+
+    dayRow.append(label,events);
+    agendaList.appendChild(dayRow);
+  });
+
+  document.getElementById("weeklyFooter").textContent =
+    eventCount + " scheduled event day(s) this week.";
+}
+
+document.getElementById("previousWeek").addEventListener("click",() => {
+  weekOffset--;
+  renderWeeklyAgenda();
+});
+
+document.getElementById("nextWeek").addEventListener("click",() => {
+  weekOffset++;
+  renderWeeklyAgenda();
+});
+
+document.getElementById("currentWeek").addEventListener("click",() => {
+  weekOffset=0;
+  renderWeeklyAgenda();
+});
+
+// --------------------------------------------------
+// STATUS BADGES
+// --------------------------------------------------
+
+function createStatus(status) {
+  const badge = document.createElement("span");
+  badge.className = "status status-" + status;
+  badge.textContent = status;
+  return badge;
+}
+
+// --------------------------------------------------
+// BOOKING TABLE ROWS
+// --------------------------------------------------
+
+function createBookingRow(booking,recent=false) {
+  const row = document.createElement("tr");
+
+  const clientCell = document.createElement("td");
+  const client = document.createElement("div");
+  client.className = "client-name";
+  client.textContent = booking.client_name;
+
+  const phone = document.createElement("div");
+  phone.className = "client-phone";
+  phone.textContent = booking.client_phone;
+
+  clientCell.append(client,phone);
+
+  const eventCell = document.createElement("td");
+  eventCell.textContent = booking.event_type;
+
+  const dateCell = document.createElement("td");
+  dateCell.textContent = formatDate(booking.start_date);
+
+  row.append(clientCell,eventCell,dateCell);
+
+  if (!recent) {
+    const sourceCell = document.createElement("td");
+    sourceCell.textContent = booking.booking_source || "Website";
+
+    const receivedCell = document.createElement("td");
+    receivedCell.textContent =
+      new Date(booking.created_at).toLocaleDateString("en-GB");
+
+    row.append(sourceCell,receivedCell);
+  }
+
+  const statusCell = document.createElement("td");
+  statusCell.appendChild(createStatus(booking.status));
+  row.appendChild(statusCell);
+
+  const actionCell = document.createElement("td");
+  const view = document.createElement("button");
+
+  view.className = "view-button";
+  view.textContent = "View →";
+
+  view.addEventListener("click",event => {
+    event.stopPropagation();
+    openBooking(booking.id);
+  });
+
+  actionCell.appendChild(view);
+  row.appendChild(actionCell);
+
+  row.addEventListener("click",() => openBooking(booking.id));
+  return row;
+}
+
+// --------------------------------------------------
+// RECENT BOOKINGS
+// --------------------------------------------------
+
+function renderRecentBookings() {
+  recentBookingsElement.replaceChildren();
+
+  const recent = bookings.slice(0,5);
+
+  if (!recent.length) {
+    const row = document.createElement("tr");
+    const cell = document.createElement("td");
+
+    cell.colSpan=5;
+    cell.className="empty-state";
+    cell.textContent="No booking enquiries yet.";
+
+    row.appendChild(cell);
+    recentBookingsElement.appendChild(row);
+    return;
+  }
+
+  recent.forEach(booking => {
+    recentBookingsElement.appendChild(createBookingRow(booking,true));
+  });
+}
+
+// --------------------------------------------------
+// ALL BOOKINGS AND FILTERS
+// --------------------------------------------------
+
+function renderAllBookings() {
+  const search = document.getElementById("searchInput").value.toLowerCase().trim();
+  const filter = document.getElementById("statusFilter").value;
+
+  const filtered = bookings.filter(booking => {
+    const matchesStatus = filter==="all" || booking.status===filter;
+
+    const searchable = [
+      booking.client_name,
+      booking.client_phone,
+      booking.client_email,
+      booking.event_type,
+      booking.event_location,
+      booking.booking_source
+    ].join(" ").toLowerCase();
+
+    return matchesStatus && searchable.includes(search);
+  });
+
+  allBookingsElement.replaceChildren();
+
+  document.getElementById("bookingEmpty").classList.toggle(
+    "hidden",
+   filtered.length>0
+  );
+
+  filtered.forEach(booking => {
+    allBookingsElement.appendChild(createBookingRow(booking,false));
+  });
+}
+
+document.getElementById("searchInput").addEventListener("input",renderAllBookings);
+document.getElementById("statusFilter").addEventListener("change",renderAllBookings);
+
+// --------------------------------------------------
+// BOOKING DETAILS
+// --------------------------------------------------
+
+function addModalDetail(container,label,value) {
+  const block = document.createElement("div");
+  block.className="detail-block";
+
+  const labelElement = document.createElement("div");
+  labelElement.className="detail-label";
+  labelElement.textContent=label;
+
+  const valueElement = document.createElement("div");
+  valueElement.className="detail-value";
+  valueElement.textContent=value || "Not provided";
+
+  block.append(labelElement,valueElement);
+  container.appendChild(block);
+}
+
+function openBooking(id) {
+  const booking = bookings.find(item => item.id===id);
+  if (!booking) return;
+
+  selectedBooking=booking;
+
+  document.getElementById("modalClientName").textContent=booking.client_name;
+  document.getElementById("modalReceived").textContent =
+    "Received " + new Date(booking.created_at).toLocaleString("en-GB");
+
+  modalDetails.replaceChildren();
+  modalActions.replaceChildren();
+  modalMessage.textContent="";
+
+  const statusContainer = document.createElement("div");
+  statusContainer.style.marginTop="17px";
+  statusContainer.appendChild(createStatus(booking.status));
+  modalDetails.appendChild(statusContainer);
+
+  const grid = document.createElement("div");
+  grid.className="details-grid";
+
+  addModalDetail(grid,"Phone number",booking.client_phone);
+  addModalDetail(grid,"Email address",booking.client_email);
+  addModalDetail(grid,"Event type",booking.event_type);
+  addModalDetail(grid,"Event location",booking.event_location);
+  addModalDetail(grid,"Start date",formatDate(booking.start_date));
+  addModalDetail(grid,"End date",formatDate(booking.end_date));
+  addModalDetail(grid,"Booking source",booking.booking_source || "Website");
+
+  modalDetails.appendChild(grid);
+
+  addModalDetail(modalDetails,"Additional information",booking.additional_info);
+
+  if (booking.status==="pending") {
+    addModalAction("Approve booking","confirmed","action-approve");
+    addModalAction("Decline","declined","action-decline");
+  }
+
+  if (booking.status==="confirmed") {
+    addModalAction("Cancel booking","cancelled","action-cancel");
+  }
+
+  addModalAction("Delete booking","delete","action-delete");
+  addModalAction("Close","close","action-close");
+
+  bookingModal.classList.add("open");
+}
+
+function addModalAction(label,action,className) {
+  const button = document.createElement("button");
+  button.className="action-button " + className;
+  button.textContent=label;
+
+  button.addEventListener("click",() => {
+    if (action==="close") closeModal();
+    else if (action==="delete") deleteBooking(selectedBooking.id);
+    else updateBooking(selectedBooking.id,action);
+  });
+
+  modalActions.appendChild(button);
+}
+
+function closeModal() {
+  bookingModal.classList.remove("open");
+  selectedBooking=null;
+}
+
+document.getElementById("closeModal").addEventListener("click",closeModal);
+
+bookingModal.addEventListener("click",event => {
+  if (event.target===bookingModal) closeModal();
+});
+
+// --------------------------------------------------
+// UPDATE BOOKING STATUS
+// --------------------------------------------------
+
+async function updateBooking(id,newStatus) {
+  const action =
+    newStatus==="confirmed" ? "approve" :
+    newStatus==="declined" ? "decline" : "cancel";
+
+  if (!confirm("Are you sure you want to " + action + " this booking?")) return;
+
+  modalMessage.textContent="Updating booking...";
+
+  const {data,error} = await supabaseClient
+    .from("bookings")
+    .update({status:newStatus})
+    .eq("id",id)
+    .select("id");
+
+  if (error) {
+    modalMessage.textContent="Update failed: " + error.message;
+    return;
+  }
+
+  if (!data || data.length===0) {
+    modalMessage.textContent="Booking could not be updated.";
+    return;
+  }
+
+  await loadBookings();
+
+  const updated = bookings.find(item => item.id===id);
+
+  if (updated) {
+    openBooking(id);
+    modalMessage.textContent="Booking successfully updated.";
+  } else {
+    closeModal();
+  }
+}
+
+// --------------------------------------------------
+// DELETE BOOKING
+// --------------------------------------------------
+
+async function deleteBooking(id) {
+  const booking = bookings.find(item => item.id===id);
+  if (!booking) return;
+
+  const confirmed = confirm(
+    "PERMANENTLY DELETE BOOKING?\n\n" +
+    "Client: " + booking.client_name + "\n" +
+    "Event: " + booking.event_type + "\n\n" +
+    "This action cannot be undone."
+  );
+
+  if (!confirmed) return;
+
+  modalMessage.textContent="Deleting booking...";
+
+  const {data,error} = await supabaseClient
+    .from("bookings")
+    .delete()
+    .eq("id",id)
+    .select("id");
+
+  if (error) {
+    modalMessage.textContent="Could not delete booking: " + error.message;
+    return;
+  }
+
+  if (!data || data.length===0) {
+    modalMessage.textContent="Booking was not deleted. Check your admin permissions.";
+    return;
+  }
+
+  closeModal();
+  await loadBookings();
+  alert("Booking successfully deleted.");
+}
+
+// --------------------------------------------------
+// MANUAL BOOKING MODAL
+// --------------------------------------------------
+
+function openAddBookingModal() {
+  manualBookingForm.reset();
+  manualBookingMessage.textContent="";
+
+  const today=todayISO();
+  const startInput=document.getElementById("manualStartDate");
+  const endInput=document.getElementById("manualEndDate");
+
+  startInput.min=today;
+  endInput.min=today;
+  startInput.value="";
+  endInput.value="";
+
+  addBookingModal.classList.add("open");
+}
+
+function closeAddBookingModal() {
+  addBookingModal.classList.remove("open");
+  manualBookingForm.reset();
+  manualBookingMessage.textContent="";
+}
+
+document.getElementById("addBookingButton").addEventListener("click",openAddBookingModal);
+document.getElementById("addBookingButton2").addEventListener("click",openAddBookingModal);
+document.getElementById("closeAddBooking").addEventListener("click",closeAddBookingModal);
+document.getElementById("cancelAddBooking").addEventListener("click",closeAddBookingModal);
+
+addBookingModal.addEventListener("click",event => {
+  if (event.target===addBookingModal) closeAddBookingModal();
+});
+
+// Keep the end date on or after the start date.
+
+document.getElementById("manualStartDate").addEventListener("change",event => {
+  const start=event.target.value;
+  const endInput=document.getElementById("manualEndDate");
+
+  endInput.min=start || todayISO();
+
+  if (endInput.value && endInput.value<start) {
+    endInput.value=start;
+  }
+
+  if (!endInput.value && start) {
+    endInput.value=start;
+  }
+});
+
+// --------------------------------------------------
+// SAVE MANUAL BOOKING
+// --------------------------------------------------
+
+manualBookingForm.addEventListener("submit",async event => {
+  event.preventDefault();
+
+  if (!dashboardVisible) return;
+
+  const clientName=document.getElementById("manualClientName").value.trim();
+  const phone=document.getElementById("manualPhone").value.trim();
+  const email=document.getElementById("manualEmail").value.trim();
+  const eventType=document.getElementById("manualEventType").value;
+  const location=document.getElementById("manualLocation").value.trim();
+  const startDate=document.getElementById("manualStartDate").value;
+  const endDate=document.getElementById("manualEndDate").value;
+  const source=document.getElementById("manualSource").value;
+  const status=document.getElementById("manualStatus").value;
+  const notes=document.getElementById("manualNotes").value.trim();
+
+  if (!clientName || !phone || !eventType || !location || !startDate || !endDate) {
+    manualBookingMessage.textContent="Please complete all required fields.";
+    return;
+  }
+
+  if (startDate<todayISO() || endDate<startDate) {
+    manualBookingMessage.textContent="Please select valid dates. The end date cannot be before the start date.";
+    return;
+  }
+
+  saveManualBookingButton.disabled=true;
+  saveManualBookingButton.textContent="Saving...";
+  manualBookingMessage.textContent="Saving booking...";
+
+  const newBooking = {
+    client_name:clientName,
+    client_phone:phone,
+    client_email:email || null,
+    event_type:eventType,
+    event_location:location,
+    start_date:startDate,
+    end_date:endDate,
+    additional_info:notes || null,
+    booking_source:source,
+    status:status
+  };
+
+  const {data,error} = await supabaseClient
+    .from("bookings")
+    .insert([newBooking])
+    .select("id");
+
+  saveManualBookingButton.disabled=false;
+  saveManualBookingButton.textContent="Save booking";
+
+  if (error) {
+    if (
+      error.code==="23P01" ||
+      error.message.toLowerCase().includes("no_overlapping_confirmed_bookings")
+    ) {
+      manualBookingMessage.textContent=
+        "These dates overlap with another confirmed booking. Please choose different dates.";
+    } else {
+      manualBookingMessage.textContent="Could not save booking: " + error.message;
+    }
+    return;
+  }
+
+  if (!data || data.length===0) {
+    manualBookingMessage.textContent="The booking could not be verified. Please refresh and check your bookings.";
+    return;
+  }
+
+  closeAddBookingModal();
+  await loadBookings();
+
+  alert(
+    status==="confirmed"
+      ? "Booking added and confirmed. These dates are now blocked on the public website."
+      : "Booking added as pending. The dates have not been blocked."
+  );
+});
+
+// --------------------------------------------------
+// NOTIFICATIONS
+// --------------------------------------------------
+
+function renderNotifications() {
+  const pending=bookings.filter(b => b.status==="pending");
+
+  const dot=document.getElementById("notificationDot");
+  const list=document.getElementById("notificationList");
+
+  dot.classList.toggle("hidden",pending.length===0);
+  list.replaceChildren();
+
+  if (!pending.length) {
+    const empty=document.createElement("p");
+    empty.textContent="No pending booking enquiries.";
+    list.appendChild(empty);
+    return;
+  }
+
+  pending.slice(0,8).forEach(booking => {
+    const entry=document.createElement("div");
+    entry.className="notification-entry";
+
+    const title=document.createElement("strong");
+    title.textContent=booking.client_name;
+
+    const detail=document.createElement("small");
+    detail.textContent=
+      booking.event_type + " · " + formatDate(booking.start_date);
+
+    entry.append(title,detail);
+    entry.style.cursor="pointer";
+
+    entry.addEventListener("click",() => {
+      document.getElementById("notificationPanel").classList.remove("open");
+      openBooking(booking.id);
+    });
+
+    list.appendChild(entry);
+  });
+}
+
+document.getElementById("notificationButton").addEventListener("click",() => {
+  document.getElementById("notificationPanel").classList.toggle("open");
+});
+
+// --------------------------------------------------
+// MOBILE SIDEBAR
+// --------------------------------------------------
+
+function openMobileSidebar() {
+  sidebar.classList.add("mobile-open");
+  sidebarBackdrop.classList.add("active");
+  sidebarBackdrop.setAttribute("aria-hidden","false");
+}
+
+function closeMobileSidebar() {
+  sidebar.classList.remove("mobile-open");
+  sidebarBackdrop.classList.remove("active");
+  sidebarBackdrop.setAttribute("aria-hidden","true");
+}
+
+document.getElementById("mobileMenu").addEventListener("click",() => {
+  if (sidebar.classList.contains("mobile-open")) {
+    closeMobileSidebar();
+  } else {
+    openMobileSidebar();
+  }
+});
+
+sidebarBackdrop.addEventListener("click",closeMobileSidebar);
+
+// --------------------------------------------------
+// NAVIGATION
+// --------------------------------------------------
+
+function showSection(section) {
+  document.getElementById("overviewSection").classList.toggle(
+    "hidden",
+    section!=="overview" && section!=="weekly"
+  );
+
+  document.getElementById("bookingsSection").classList.toggle(
+    "hidden",
+    section!=="bookings"
+  );
+
+  document.getElementById("securitySection").classList.toggle(
+    "hidden",
+    section!=="security"
+  );
+
+  document.getElementById("breadcrumb").textContent =
+    section==="overview" ? "Overview" :
+    section==="weekly" ? "Weekly Events" :
+    section==="bookings" ? "All Bookings" : "Devices & Security";
+
+  document.querySelectorAll(".nav-link[data-section]").forEach(button => {
+    button.classList.toggle("active",button.dataset.section===section);
+  });
+
+  if (section==="weekly") {
+    document.getElementById("weeklySection").scrollIntoView({
+      behavior:"smooth",
+      block:"start"
+    });
+  } else {
+    window.scrollTo({top:0,behavior:"smooth"});
+  }
+
+  if (section==="security") {
+    loadDevices();
+  }
+
+  closeMobileSidebar();
+}
+
+document.querySelectorAll(".nav-link[data-section]").forEach(button => {
+  button.addEventListener("click",() => showSection(button.dataset.section));
+});
+
+document.getElementById("viewAllBookings").addEventListener("click",() => {
+  showSection("bookings");
+});
+
+document.getElementById("refreshNavigation").addEventListener("click",loadBookings);
+document.getElementById("overviewRefresh").addEventListener("click",loadBookings);
+document.getElementById("bookingRefresh").addEventListener("click",loadBookings);
+
+// --------------------------------------------------
+// KEYBOARD SHORTCUTS
+// --------------------------------------------------
+
+document.addEventListener("keydown",event => {
+  if (event.key==="Escape") {
+    closeModal();
+    closeAddBookingModal();
+    closeMobileSidebar();
+    document.getElementById("notificationPanel").classList.remove("open");
+  }
+});
+</script>
+
+</body>
+</html>
