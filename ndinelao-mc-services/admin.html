@@ -1236,7 +1236,7 @@ button {cursor:pointer}
     <section id="paymentsSection" class="hidden">
       <div class="page-heading"><div><h1>Payments</h1><p>Review quotations, amounts received and payment verification.</p></div><button class="secondary-btn" id="paymentsRefresh">↻ Refresh</button></div>
       <div class="workflow-summary" id="paymentsSummary"></div>
-      <div class="section"><div class="section-heading"><div><h2>Payment records</h2><p>Negotiated amounts below the original quote are accepted for recording and verification.</p></div></div>
+      <div class="section"><div class="section-heading"><div><h2>Payment records</h2><p> .</p></div></div>
         <div class="booking-table-wrap"><table class="workflow-table"><thead><tr><th>Client</th><th>Event</th><th>Quoted</th><th>Received</th><th>Payment type</th><th>Verification</th></tr></thead><tbody id="paymentsTable"></tbody></table></div>
         <div id="paymentsEmpty" class="empty-state hidden">No payment records yet.</div>
       </div>
@@ -2456,7 +2456,7 @@ NDINELAO MC SERVICES`;
 async function recordPayment(id) {
   const booking=bookings.find(item=>item.id===id);
   if(!booking)return;
-  const raw=prompt("Enter the amount received (N$). A negotiated amount below the quotation is allowed:",String(booking.payment_amount || ""));
+  const raw=prompt("Enter the amount received (N$).",String(booking.payment_amount || ""));
   if(raw===null)return;
   const amount=Number(raw);
   if(!Number.isFinite(amount)||amount<=0){modalMessage.textContent="Enter a valid payment amount greater than zero.";return;}
