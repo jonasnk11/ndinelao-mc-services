@@ -2476,7 +2476,7 @@ async function verifyPayment(id) {
   if(!booking || Number(booking.payment_amount)<=0){modalMessage.textContent="Record a payment amount before verifying it.";return;}
   const message=`Verify the recorded payment of ${money(booking.payment_amount)} for ${booking.client_name}?
 
-If this is a negotiated amount below the quotation, you can still verify it if you have agreed to accept it.`;
+ .`;
   if(!confirm(message))return;
   const {error}=await supabaseClient.from("bookings").update({payment_status:"verified",payment_verified_at:new Date().toISOString()}).eq("id",id);
   if(error){modalMessage.textContent="Could not verify payment: "+error.message;return;}
