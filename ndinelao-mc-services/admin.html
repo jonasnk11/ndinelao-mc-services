@@ -2379,6 +2379,28 @@ function openBooking(id) {
   bookingModal.classList.add("open");
 }
 
+
+function addModalAction(label,action,className) {
+  const button=document.createElement("button");
+  button.type="button";
+  button.className="action-button " + className;
+  button.textContent=label;
+
+  button.addEventListener("click",() => {
+    if(action==="close") {
+      closeModal();
+    } else if(action==="delete") {
+      if(selectedBooking) deleteBooking(selectedBooking.id);
+    } else if(action==="feedback") {
+      if(selectedBooking) sendFeedback(selectedBooking.id);
+    } else if(selectedBooking) {
+      updateBooking(selectedBooking.id,action);
+    }
+  });
+
+  modalActions.appendChild(button);
+}
+
 function escapeHTML(value) {
   return String(value ?? "").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
 }
