@@ -2345,7 +2345,7 @@ function openBooking(id) {
     <div class="workflow-fields"><div><label for="quoteAmountInput">Quoted amount (N$)</label><input id="quoteAmountInput" type="number" min="0.01" step="0.01" placeholder="Enter quotation amount" value="${booking.quotation_amount ?? ""}"></div>
     <div><label>Quotation status</label><input value="${booking.quotation_status || "not_sent"}" readonly></div></div>
     <div class="workflow-buttons"><button type="button" class="action-whatsapp" id="sendQuotationButton">Send Quotation via WhatsApp</button></div>
-    <p class="workflow-muted">Clicking this button records the quotation as sent and opens WhatsApp with a prepared message. You must still press Send in WhatsApp.</p>
+    <p class="workflow-muted">Clicking this button records the quotation and opens WhatsApp with a prepared message for you to send. presss Send in WhatsApp.</p>
     <h3 style="margin-top:18px">Payment</h3>
     <div class="workflow-fields"><div><label>Quoted amount</label><input value="${booking.quotation_amount == null ? "Not set" : money(booking.quotation_amount)}" readonly></div>
     <div><label>Amount received</label><input value="${money(booking.payment_amount || 0)}" readonly></div>
