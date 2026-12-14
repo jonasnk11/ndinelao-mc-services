@@ -86,10 +86,55 @@ button {cursor:pointer}
   align-items:center;
   justify-content:center;
   padding:20px;
-  background:radial-gradient(circle at 15% 20%,#4b1719,transparent 35%),#151515;
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  background:#151515;
+}
+
+#loginScreen::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:1;
+  pointer-events:none;
+  background:
+    linear-gradient(135deg,rgba(0,0,0,.68),rgba(12,12,12,.48)),
+    radial-gradient(circle at 15% 20%,rgba(75,23,25,.45),transparent 45%);
+}
+
+.login-background-slide {
+  position:absolute;
+  inset:-12px;
+  z-index:0;
+  opacity:0;
+  background-position:center;
+  background-size:cover;
+  background-repeat:no-repeat;
+  filter:blur(3px) brightness(.48) saturate(.72);
+  transform:scale(1.06);
+  animation:loginSlideshow 100s linear infinite;
+}
+
+.login-background-slide:nth-of-type(1) {animation-delay:0s}
+.login-background-slide:nth-of-type(2) {animation-delay:-10s}
+.login-background-slide:nth-of-type(3) {animation-delay:-20s}
+.login-background-slide:nth-of-type(4) {animation-delay:-30s}
+.login-background-slide:nth-of-type(5) {animation-delay:-40s}
+.login-background-slide:nth-of-type(6) {animation-delay:-50s}
+.login-background-slide:nth-of-type(7) {animation-delay:-60s}
+.login-background-slide:nth-of-type(8) {animation-delay:-70s}
+.login-background-slide:nth-of-type(9) {animation-delay:-80s}
+.login-background-slide:nth-of-type(10) {animation-delay:-90s}
+
+@keyframes loginSlideshow {
+  0%,8% {opacity:1}
+  10%,100% {opacity:0}
 }
 
 .login-card {
+  position:relative;
+  z-index:2;
   width:100%;
   max-width:420px;
   background:#fff;
@@ -815,6 +860,29 @@ button {cursor:pointer}
   font-size:11px;
 }
 
+/* QUOTATIONS, PAYMENTS AND UPDATES */
+.workflow-summary {display:flex;gap:10px;flex-wrap:wrap;margin:0 0 18px}
+.workflow-chip {background:var(--surface-soft);border:1px solid var(--border);border-radius:8px;padding:10px 13px;font-size:11px;color:var(--muted)}
+.workflow-chip strong {display:block;color:var(--ink);font-size:18px;margin-top:3px}
+.workflow-panel {border:1px solid var(--border);background:var(--surface-soft);border-radius:10px;padding:15px;margin-top:18px}
+.workflow-panel h3 {font:800 13px Manrope,sans-serif;margin:0 0 12px}
+.workflow-fields {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.workflow-fields label {display:block;color:var(--muted);font-size:10px;font-weight:700;margin-bottom:6px}
+.workflow-fields input,.workflow-fields select,.workflow-fields textarea {width:100%;padding:10px;border:1px solid var(--border);border-radius:7px;background:var(--input);color:var(--ink);font-size:12px}
+.workflow-fields .full {grid-column:1/-1}
+.workflow-buttons {display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.workflow-buttons button {border:0;border-radius:7px;padding:10px 12px;color:white;font-size:11px;font-weight:800}
+.workflow-muted {font-size:10px;color:var(--muted);line-height:1.5;margin-top:9px}
+.workflow-table {width:100%;border-collapse:collapse;min-width:720px}
+.workflow-table th,.workflow-table td {text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);font-size:11px}
+.workflow-table th {color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.5px}
+.workflow-table tbody tr {cursor:pointer}
+.workflow-table tbody tr:hover {background:var(--surface-soft)}
+.action-whatsapp {background:#16834a}
+.action-payment {background:#315b9a}
+.action-disabled {opacity:.45;cursor:not-allowed}
+@media(max-width:500px){.workflow-fields{grid-template-columns:1fr}.workflow-fields .full{grid-column:auto}}
+
 /* MOBILE SIDEBAR BACKDROP */
 
 #sidebarBackdrop {
@@ -876,6 +944,7 @@ button {cursor:pointer}
 
   input,select,textarea {
     font-size:16px!important;
+    -webkit-text-size-adjust:100%;
   }
 
   .login-card input {
@@ -898,6 +967,16 @@ button {cursor:pointer}
 <!-- LOGIN -->
 
 <div id="loginScreen">
+  <div class="login-background-slide" aria-hidden="true" style="background-image:url('https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=2000&q=80')"></div>
+  <div class="login-background-slide" aria-hidden="true" style="background-image:url('https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=2000&q=80')"></div>
+  <div class="login-background-slide" aria-hidden="true" style="background-image:url('https://images.unsplash.com/photo-1506157786151-b8491531f063?auto=format&fit=crop&w=2000&q=80')"></div>
+  <div class="login-background-slide" aria-hidden="true" style="background-image:url('https://images.unsplash.com/photo-1459749411175-04bf5292ceea?auto=format&fit=crop&w=2000&q=80')"></div>
+  <div class="login-background-slide" aria-hidden="true" style="background-image:url('https://images.unsplash.com/photo-1501612780327-45045538702b?auto=format&fit=crop&w=2000&q=80')"></div>
+  <div class="login-background-slide" aria-hidden="true" style="background-image:url('https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=2000&q=80')"></div>
+  <div class="login-background-slide" aria-hidden="true" style="background-image:url('https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=2000&q=80')"></div>
+  <div class="login-background-slide" aria-hidden="true" style="background-image:url('https://images.unsplash.com/photo-1503095396549-807759245b35?auto=format&fit=crop&w=2000&q=80')"></div>
+  <div class="login-background-slide" aria-hidden="true" style="background-image:url('https://images.unsplash.com/photo-1478737270239-2f02b77fc618?auto=format&fit=crop&w=2000&q=80')"></div>
+  <div class="login-background-slide" aria-hidden="true" style="background-image:url('https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=2000&q=80')"></div>
   <div class="login-card">
     <div class="login-logo">N</div>
     <h1>Welcome back.</h1>
@@ -943,6 +1022,15 @@ button {cursor:pointer}
     <button class="nav-link" data-section="bookings">
       <span class="nav-icon">▣</span> All Bookings
       <span class="nav-count hidden" id="pendingNavCount">0</span>
+    </button>
+
+    <button class="nav-link" data-section="updates">
+      <span class="nav-icon">◷</span> Updates
+      <span class="nav-count hidden" id="updatesNavCount">0</span>
+    </button>
+
+    <button class="nav-link" data-section="payments">
+      <span class="nav-icon">＄</span> Payments
     </button>
 
     <div class="nav-label">ACCOUNT</div>
@@ -1127,6 +1215,26 @@ button {cursor:pointer}
         <div id="bookingEmpty" class="empty-state hidden">No bookings found.</div>
       </div>
 
+    </section>
+
+    <!-- UPDATES -->
+    <section id="updatesSection" class="hidden">
+      <div class="page-heading"><div><h1>Updates</h1><p>Track enquiries, quotations, payments and booking decisions.</p></div><button class="secondary-btn" id="updatesRefresh">↻ Refresh</button></div>
+      <div class="workflow-summary" id="updatesSummary"></div>
+      <div class="section"><div class="section-heading"><div><h2>Booking progress</h2><p>Open any record to continue managing it.</p></div></div>
+        <div class="booking-table-wrap"><table class="workflow-table"><thead><tr><th>Client</th><th>Event</th><th>Quotation</th><th>Payment</th><th>Booking status</th><th>Next step</th></tr></thead><tbody id="updatesTable"></tbody></table></div>
+        <div id="updatesEmpty" class="empty-state hidden">No booking updates yet.</div>
+      </div>
+    </section>
+
+    <!-- PAYMENTS -->
+    <section id="paymentsSection" class="hidden">
+      <div class="page-heading"><div><h1>Payments</h1><p>Review quotations, amounts received and payment verification.</p></div><button class="secondary-btn" id="paymentsRefresh">↻ Refresh</button></div>
+      <div class="workflow-summary" id="paymentsSummary"></div>
+      <div class="section"><div class="section-heading"><div><h2>Payment records</h2><p>Negotiated amounts below the original quote are accepted for recording and verification.</p></div></div>
+        <div class="booking-table-wrap"><table class="workflow-table"><thead><tr><th>Client</th><th>Event</th><th>Quoted</th><th>Received</th><th>Payment type</th><th>Verification</th></tr></thead><tbody id="paymentsTable"></tbody></table></div>
+        <div id="paymentsEmpty" class="empty-state hidden">No payment records yet.</div>
+      </div>
     </section>
 
     <!-- DEVICES & SECURITY -->
@@ -1316,7 +1424,6 @@ button {cursor:pointer}
         <div class="form-field">
           <label for="manualStatus">Booking status *</label>
           <select id="manualStatus" required>
-            <option value="confirmed">Confirmed</option>
             <option value="pending">Pending</option>
           </select>
         </div>
@@ -1898,7 +2005,7 @@ async function loadBookings() {
 
   const {data,error} = await supabaseClient
     .from("bookings")
-    .select("id, client_name, client_phone, client_email, event_type, event_location, start_date, end_date, additional_info, status, created_at, booking_source")
+    .select("id, client_name, client_phone, client_email, event_type, event_location, start_date, end_date, additional_info, status, created_at, booking_source, quotation_amount, quotation_status, quotation_sent_at, payment_amount, payment_type, payment_status, payment_verified_at, payment_notes")
     .order("created_at",{ascending:false});
 
   if (requestId !== latestLoadRequest) return;
@@ -1924,6 +2031,8 @@ function renderDashboard() {
   renderWeeklyAgenda();
   renderRecentBookings();
   renderAllBookings();
+  renderUpdates();
+  renderPayments();
   renderNotifications();
 }
 
@@ -2195,11 +2304,8 @@ function openBooking(id) {
   if (!booking) return;
 
   selectedBooking=booking;
-
   document.getElementById("modalClientName").textContent=booking.client_name;
-  document.getElementById("modalReceived").textContent =
-    "Received " + new Date(booking.created_at).toLocaleString("en-GB");
-
+  document.getElementById("modalReceived").textContent = "Received " + new Date(booking.created_at).toLocaleString("en-GB");
   modalDetails.replaceChildren();
   modalActions.replaceChildren();
   modalMessage.textContent="";
@@ -2211,7 +2317,6 @@ function openBooking(id) {
 
   const grid = document.createElement("div");
   grid.className="details-grid";
-
   addModalDetail(grid,"Phone number",booking.client_phone);
   addModalDetail(grid,"Email address",booking.client_email);
   addModalDetail(grid,"Event type",booking.event_type);
@@ -2219,38 +2324,141 @@ function openBooking(id) {
   addModalDetail(grid,"Start date",formatDate(booking.start_date));
   addModalDetail(grid,"End date",formatDate(booking.end_date));
   addModalDetail(grid,"Booking source",booking.booking_source || "Website");
-
   modalDetails.appendChild(grid);
-
   addModalDetail(modalDetails,"Additional information",booking.additional_info);
 
+  const panel=document.createElement("div");
+  panel.className="workflow-panel";
+  panel.innerHTML=`<h3>Quotation</h3>
+    <div class="workflow-fields"><div><label for="quoteAmountInput">Quoted amount (N$)</label><input id="quoteAmountInput" type="number" min="0.01" step="0.01" placeholder="Enter quotation amount" value="${booking.quotation_amount ?? ""}"></div>
+    <div><label>Quotation status</label><input value="${booking.quotation_status || "not_sent"}" readonly></div></div>
+    <div class="workflow-buttons"><button type="button" class="action-whatsapp" id="sendQuotationButton">Send Quotation via WhatsApp</button></div>
+    <p class="workflow-muted">Clicking this button records the quotation as sent and opens WhatsApp with a prepared message. You must still press Send in WhatsApp.</p>
+    <h3 style="margin-top:18px">Payment</h3>
+    <div class="workflow-fields"><div><label>Quoted amount</label><input value="${booking.quotation_amount == null ? "Not set" : money(booking.quotation_amount)}" readonly></div>
+    <div><label>Amount received</label><input value="${money(booking.payment_amount || 0)}" readonly></div>
+    <div><label>Payment type</label><input value="${escapeHTML(booking.payment_type || "Not recorded")}" readonly></div>
+    <div><label>Verification</label><input value="${booking.payment_status === "verified" ? "Verified" : "Not verified"}" readonly></div></div>
+    <div class="workflow-buttons"><button type="button" class="action-payment" id="recordPaymentButton">Record / Update Payment</button><button type="button" class="action-approve" id="verifyPaymentButton">Verify Payment</button></div>
+    <p class="workflow-muted">A negotiated payment can be lower than the original quotation. It can still be recorded and verified; the dashboard will not automatically decline the booking. Verification is Ndinelao's decision.</p>
+    ${booking.payment_notes ? `<p class="workflow-muted">Payment notes: ${escapeHTML(booking.payment_notes)}</p>` : ""}`;
+  modalDetails.appendChild(panel);
+
+  document.getElementById("sendQuotationButton").addEventListener("click",() => sendQuotation(booking.id));
+  document.getElementById("recordPaymentButton").addEventListener("click",() => recordPayment(booking.id));
+  document.getElementById("verifyPaymentButton").addEventListener("click",() => verifyPayment(booking.id));
+
   if (booking.status==="pending") {
-    addModalAction("Approve booking","confirmed","action-approve");
+    const confirmButton=document.createElement("button");
+    confirmButton.className="action-button action-approve";
+    confirmButton.textContent="Confirm Booking";
+    confirmButton.disabled=booking.payment_status!=="verified";
+    if(confirmButton.disabled){confirmButton.classList.add("action-disabled");confirmButton.title="Verify payment before confirming.";}
+    confirmButton.addEventListener("click",()=>updateBooking(booking.id,"confirmed"));
+    modalActions.appendChild(confirmButton);
     addModalAction("Decline","declined","action-decline");
   }
-
-  if (booking.status==="confirmed") {
-    addModalAction("Cancel booking","cancelled","action-cancel");
+  if (booking.status==="confirmed") addModalAction("Cancel booking","cancelled","action-cancel");
+  if (booking.status==="confirmed" || booking.status==="declined") {
+    addModalAction("Send Feedback","feedback","action-whatsapp");
   }
-
   addModalAction("Delete booking","delete","action-delete");
   addModalAction("Close","close","action-close");
-
   bookingModal.classList.add("open");
 }
 
-function addModalAction(label,action,className) {
-  const button = document.createElement("button");
-  button.className="action-button " + className;
-  button.textContent=label;
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
+}
 
-  button.addEventListener("click",() => {
-    if (action==="close") closeModal();
-    else if (action==="delete") deleteBooking(selectedBooking.id);
-    else updateBooking(selectedBooking.id,action);
-  });
+function money(value) {
+  const amount=Number(value || 0);
+  return "N$ " + amount.toLocaleString("en-NA",{minimumFractionDigits:2,maximumFractionDigits:2});
+}
 
-  modalActions.appendChild(button);
+function whatsappNumber(value) {
+  let digits=String(value || "").replace(/\D/g,"");
+  if(digits.startsWith("00")) digits=digits.slice(2);
+  if(digits.startsWith("0")) digits="264"+digits.slice(1);
+  if(!digits.startsWith("264")) digits="264"+digits;
+  return digits;
+}
+
+function openWhatsApp(booking,message) {
+  const phone=whatsappNumber(booking.client_phone);
+  if(!phone || phone.length<10){modalMessage.textContent="The client's phone number is not valid for WhatsApp.";return;}
+  const url="https://wa.me/"+phone+"?text="+encodeURIComponent(message);
+  window.open(url,"_blank","noopener,noreferrer");
+}
+
+async function sendQuotation(id) {
+  const booking=bookings.find(item=>item.id===id);
+  const input=document.getElementById("quoteAmountInput");
+  const amount=Number(input?.value);
+  if(!booking || !Number.isFinite(amount) || amount<=0){modalMessage.textContent="Enter a valid quotation amount greater than zero.";return;}
+  const message=`Hello ${booking.client_name},
+
+Thank you for considering NDINELAO MC SERVICES for your ${booking.event_type}.
+
+Event date: ${formatDate(booking.start_date)}${booking.end_date!==booking.start_date ? " to "+formatDate(booking.end_date):""}
+Event location: ${booking.event_location}
+Quoted amount: ${money(amount)}
+
+Please let us know if you would like to proceed.
+
+NDINELAO MC SERVICES`;
+  const popup=window.open("about:blank","_blank");
+  modalMessage.textContent="Saving quotation...";
+  const {error}=await supabaseClient.from("bookings").update({quotation_amount:amount,quotation_status:"sent",quotation_sent_at:new Date().toISOString()}).eq("id",id);
+  if(error){if(popup)popup.close();modalMessage.textContent="Could not save quotation: "+error.message;return;}
+  if(popup) popup.location.href="https://wa.me/"+whatsappNumber(booking.client_phone)+"?text="+encodeURIComponent(message);
+  else openWhatsApp(booking,message);
+  modalMessage.textContent="Quotation marked as sent. WhatsApp opened; press Send there to deliver it.";
+  await loadBookings();
+  openBooking(id);
+  modalMessage.textContent="Quotation marked as sent. WhatsApp opened; press Send there to deliver it.";
+}
+
+async function recordPayment(id) {
+  const booking=bookings.find(item=>item.id===id);
+  if(!booking)return;
+  const raw=prompt("Enter the amount received (N$). A negotiated amount below the quotation is allowed:",String(booking.payment_amount || ""));
+  if(raw===null)return;
+  const amount=Number(raw);
+  if(!Number.isFinite(amount)||amount<=0){modalMessage.textContent="Enter a valid payment amount greater than zero.";return;}
+  const type=prompt("Payment type (Cash, EFT, bank transfer, etc.):",booking.payment_type || "");
+  if(type===null)return;
+  const notes=prompt("Payment notes (optional):",booking.payment_notes || "") ?? booking.payment_notes ?? "";
+  modalMessage.textContent="Saving payment...";
+  const {error}=await supabaseClient.from("bookings").update({payment_amount:amount,payment_type:type.trim() || null,payment_status:"unpaid",payment_verified_at:null,payment_notes:notes.trim() || null}).eq("id",id);
+  if(error){modalMessage.textContent="Could not save payment: "+error.message;return;}
+  await loadBookings();
+  openBooking(id);
+  modalMessage.textContent="Payment recorded. Verify it after checking the funds.";
+}
+
+async function verifyPayment(id) {
+  const booking=bookings.find(item=>item.id===id);
+  if(!booking || Number(booking.payment_amount)<=0){modalMessage.textContent="Record a payment amount before verifying it.";return;}
+  const message=`Verify the recorded payment of ${money(booking.payment_amount)} for ${booking.client_name}?
+
+If this is a negotiated amount below the quotation, you can still verify it if you have agreed to accept it.`;
+  if(!confirm(message))return;
+  const {error}=await supabaseClient.from("bookings").update({payment_status:"verified",payment_verified_at:new Date().toISOString()}).eq("id",id);
+  if(error){modalMessage.textContent="Could not verify payment: "+error.message;return;}
+  await loadBookings();
+  openBooking(id);
+  modalMessage.textContent="Payment verified. This booking can now be confirmed.";
+}
+
+function sendFeedback(id) {
+  const booking=bookings.find(item=>item.id===id);
+  if(!booking)return;
+  if(booking.status!=="confirmed" && booking.status!=="declined") {modalMessage.textContent="Confirm or decline this booking before sending feedback.";return;}
+  const message=booking.status==="confirmed"
+    ? `Hello ${booking.client_name},\n\nYour ${booking.event_type} booking for ${formatDate(booking.start_date)} has been CONFIRMED. We look forward to being part of your event.\n\nThank you for choosing NDINELAO MC SERVICES.`
+    : `Hello ${booking.client_name},\n\nThank you for your enquiry regarding ${booking.event_type} on ${formatDate(booking.start_date)}. Unfortunately, we are unable to proceed with this booking. We appreciate your consideration of NDINELAO MC SERVICES.`;
+  openWhatsApp(booking,message);
 }
 
 function closeModal() {
@@ -2269,6 +2477,11 @@ bookingModal.addEventListener("click",event => {
 // --------------------------------------------------
 
 async function updateBooking(id,newStatus) {
+  const current=bookings.find(item=>item.id===id);
+  if(newStatus==="confirmed" && (!current || current.payment_status!=="verified")) {
+    modalMessage.textContent="Payment must be recorded and verified before this booking can be confirmed.";
+    return;
+  }
   const action =
     newStatus==="confirmed" ? "approve" :
     newStatus==="declined" ? "decline" : "cancel";
@@ -2481,6 +2694,54 @@ manualBookingForm.addEventListener("submit",async event => {
 });
 
 // --------------------------------------------------
+// UPDATES AND PAYMENTS
+// --------------------------------------------------
+
+function nextStep(booking) {
+  if(booking.status==="confirmed" || booking.status==="declined" || booking.status==="cancelled") return booking.status==="confirmed" || booking.status==="declined" ? "Send feedback" : "Closed";
+  if(!booking.quotation_amount || booking.quotation_status!=="sent") return "Prepare quotation";
+  if(Number(booking.payment_amount||0)<=0) return "Await payment";
+  if(booking.payment_status!=="verified") return "Verify payment";
+  return "Confirm booking";
+}
+
+function renderUpdates() {
+  const body=document.getElementById("updatesTable");
+  if(!body)return;
+  body.replaceChildren();
+  const active=bookings.filter(b=>b.status!=="cancelled" && b.status!=="declined");
+  const waiting=active.filter(b=>b.status!=="confirmed").length;
+  const quotes=bookings.filter(b=>b.quotation_status==="sent").length;
+  const verified=bookings.filter(b=>b.payment_status==="verified").length;
+  document.getElementById("updatesSummary").innerHTML=`<div class="workflow-chip">Active enquiries<strong>${waiting}</strong></div><div class="workflow-chip">Quotations sent<strong>${quotes}</strong></div><div class="workflow-chip">Payments verified<strong>${verified}</strong></div>`;
+  const nav=document.getElementById("updatesNavCount");
+  nav.textContent=waiting;nav.classList.toggle("hidden",waiting===0);
+  document.getElementById("updatesEmpty").classList.toggle("hidden",bookings.length>0);
+  bookings.forEach(b=>{
+    const tr=document.createElement("tr");
+    const vals=[b.client_name,b.event_type,b.quotation_status==="sent"?money(b.quotation_amount):"Not sent",b.payment_status==="verified"?"Verified · "+money(b.payment_amount):money(b.payment_amount||0),b.status,nextStep(b)];
+    vals.forEach(v=>{const td=document.createElement("td");td.textContent=v;tr.appendChild(td);});
+    tr.addEventListener("click",()=>openBooking(b.id));body.appendChild(tr);
+  });
+}
+
+function renderPayments() {
+  const body=document.getElementById("paymentsTable");
+  if(!body)return;
+  body.replaceChildren();
+  const totalReceived=bookings.reduce((sum,b)=>sum+Number(b.payment_amount||0),0);
+  const verifiedCount=bookings.filter(b=>b.payment_status==="verified").length;
+  const unverifiedCount=bookings.filter(b=>Number(b.payment_amount||0)>0 && b.payment_status!=="verified").length;
+  document.getElementById("paymentsSummary").innerHTML=`<div class="workflow-chip">Total recorded<strong>${money(totalReceived)}</strong></div><div class="workflow-chip">Verified payments<strong>${verifiedCount}</strong></div><div class="workflow-chip">Awaiting verification<strong>${unverifiedCount}</strong></div>`;
+  const has=bookings.length>0;document.getElementById("paymentsEmpty").classList.toggle("hidden",has);
+  bookings.forEach(b=>{
+    const tr=document.createElement("tr");
+    [b.client_name,b.event_type,b.quotation_amount==null?"Not quoted":money(b.quotation_amount),money(b.payment_amount||0),b.payment_type||"—",b.payment_status==="verified"?"Verified":"Not verified"].forEach(v=>{const td=document.createElement("td");td.textContent=v;tr.appendChild(td);});
+    tr.addEventListener("click",()=>openBooking(b.id));body.appendChild(tr);
+  });
+}
+
+// --------------------------------------------------
 // NOTIFICATIONS
 // --------------------------------------------------
 
@@ -2558,43 +2819,15 @@ sidebarBackdrop.addEventListener("click",closeMobileSidebar);
 // --------------------------------------------------
 
 function showSection(section) {
-  document.getElementById("overviewSection").classList.toggle(
-    "hidden",
-    section!=="overview" && section!=="weekly"
-  );
-
-  document.getElementById("bookingsSection").classList.toggle(
-    "hidden",
-    section!=="bookings"
-  );
-
-  document.getElementById("securitySection").classList.toggle(
-    "hidden",
-    section!=="security"
-  );
-
-  document.getElementById("breadcrumb").textContent =
-    section==="overview" ? "Overview" :
-    section==="weekly" ? "Weekly Events" :
-    section==="bookings" ? "All Bookings" : "Devices & Security";
-
-  document.querySelectorAll(".nav-link[data-section]").forEach(button => {
-    button.classList.toggle("active",button.dataset.section===section);
+  ["overview","bookings","security","updates","payments"].forEach(name=>{
+    const element=document.getElementById(name+"Section");
+    if(element) element.classList.toggle("hidden",section!==name && !(name==="overview" && section==="weekly"));
   });
-
-  if (section==="weekly") {
-    document.getElementById("weeklySection").scrollIntoView({
-      behavior:"smooth",
-      block:"start"
-    });
-  } else {
-    window.scrollTo({top:0,behavior:"smooth"});
-  }
-
-  if (section==="security") {
-    loadDevices();
-  }
-
+  document.getElementById("breadcrumb").textContent = ({overview:"Overview",weekly:"Weekly Events",bookings:"All Bookings",security:"Devices & Security",updates:"Updates",payments:"Payments"})[section] || "Overview";
+  document.querySelectorAll(".nav-link[data-section]").forEach(button=>button.classList.toggle("active",button.dataset.section===section));
+  if(section==="weekly") document.getElementById("weeklySection").scrollIntoView({behavior:"smooth",block:"start"});
+  else window.scrollTo({top:0,behavior:"smooth"});
+  if(section==="security") loadDevices();
   closeMobileSidebar();
 }
 
@@ -2609,6 +2842,8 @@ document.getElementById("viewAllBookings").addEventListener("click",() => {
 document.getElementById("refreshNavigation").addEventListener("click",loadBookings);
 document.getElementById("overviewRefresh").addEventListener("click",loadBookings);
 document.getElementById("bookingRefresh").addEventListener("click",loadBookings);
+document.getElementById("updatesRefresh").addEventListener("click",loadBookings);
+document.getElementById("paymentsRefresh").addEventListener("click",loadBookings);
 
 // --------------------------------------------------
 // KEYBOARD SHORTCUTS
