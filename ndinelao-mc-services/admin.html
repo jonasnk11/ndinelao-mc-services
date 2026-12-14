@@ -684,6 +684,11 @@ button {cursor:pointer}
 
 .modal-overlay.open {display:flex}
 
+/* Booking rows are interactive on desktop and touch screens. */
+.clickable-booking-row { cursor:pointer; }
+.clickable-booking-row:hover { background:var(--surface-hover, rgba(127,127,127,.08)); }
+.clickable-booking-row:focus-visible { outline:2px solid var(--red); outline-offset:-2px; }
+
 .modal {
   width:100%;
   max-width:570px;
@@ -2105,7 +2110,11 @@ function renderWeeklyAgenda() {
 
     dayBookings.forEach(booking => {
       const item = document.createElement("div");
-      item.className = "event-item";
+      item.className = "event-item clickable-booking-row";
+      item.dataset.bookingId = String(booking.id);
+      item.tabIndex = 0;
+      item.setAttribute("role","button");
+      item.setAttribute("aria-label","Open booking for " + (booking.client_name || "client"));
 
       const title = document.createElement("strong");
       title.textContent = booking.event_type;
@@ -2117,7 +2126,6 @@ function renderWeeklyAgenda() {
         booking.client_name + " · " + booking.event_location + continuation;
 
       item.append(title,details);
-      item.addEventListener("click",() => openBooking(booking.id));
       events.appendChild(item);
     });
 
@@ -2161,6 +2169,11 @@ function createStatus(status) {
 
 function createBookingRow(booking,recent=false) {
   const row = document.createElement("tr");
+  row.dataset.bookingId = String(booking.id);
+  row.classList.add("clickable-booking-row");
+  row.tabIndex = 0;
+  row.setAttribute("role","button");
+  row.setAttribute("aria-label","Open booking for " + (booking.client_name || "client"));
 
   const clientCell = document.createElement("td");
   const client = document.createElement("div");
@@ -2210,7 +2223,6 @@ function createBookingRow(booking,recent=false) {
   actionCell.appendChild(view);
   row.appendChild(actionCell);
 
-  row.addEventListener("click",() => openBooking(booking.id));
   return row;
 }
 
@@ -2300,7 +2312,7 @@ function addModalDetail(container,label,value) {
 }
 
 function openBooking(id) {
-  const booking = bookings.find(item => item.id===id);
+  const booking = bookings.find(item => String(item.id)===String(id));
   if (!booking) return;
 
   selectedBooking=booking;
@@ -2719,9 +2731,11 @@ function renderUpdates() {
   document.getElementById("updatesEmpty").classList.toggle("hidden",bookings.length>0);
   bookings.forEach(b=>{
     const tr=document.createElement("tr");
+    tr.dataset.bookingId=String(b.id);tr.classList.add("clickable-booking-row");tr.tabIndex=0;tr.setAttribute("role","button");
+    tr.setAttribute("aria-label","Open booking for "+(b.client_name||"client"));
     const vals=[b.client_name,b.event_type,b.quotation_status==="sent"?money(b.quotation_amount):"Not sent",b.payment_status==="verified"?"Verified · "+money(b.payment_amount):money(b.payment_amount||0),b.status,nextStep(b)];
     vals.forEach(v=>{const td=document.createElement("td");td.textContent=v;tr.appendChild(td);});
-    tr.addEventListener("click",()=>openBooking(b.id));body.appendChild(tr);
+    body.appendChild(tr);
   });
 }
 
@@ -2736,8 +2750,10 @@ function renderPayments() {
   const has=bookings.length>0;document.getElementById("paymentsEmpty").classList.toggle("hidden",has);
   bookings.forEach(b=>{
     const tr=document.createElement("tr");
+    tr.dataset.bookingId=String(b.id);tr.classList.add("clickable-booking-row");tr.tabIndex=0;tr.setAttribute("role","button");
+    tr.setAttribute("aria-label","Open booking for "+(b.client_name||"client"));
     [b.client_name,b.event_type,b.quotation_amount==null?"Not quoted":money(b.quotation_amount),money(b.payment_amount||0),b.payment_type||"—",b.payment_status==="verified"?"Verified":"Not verified"].forEach(v=>{const td=document.createElement("td");td.textContent=v;tr.appendChild(td);});
-    tr.addEventListener("click",()=>openBooking(b.id));body.appendChild(tr);
+    body.appendChild(tr);
   });
 }
 
@@ -2844,6 +2860,24 @@ document.getElementById("overviewRefresh").addEventListener("click",loadBookings
 document.getElementById("bookingRefresh").addEventListener("click",loadBookings);
 document.getElementById("updatesRefresh").addEventListener("click",loadBookings);
 document.getElementById("paymentsRefresh").addEventListener("click",loadBookings);
+
+// --------------------------------------------------
+// RELIABLE BOOKING ROW INTERACTION
+// --------------------------------------------------
+
+document.addEventListener("click",event => {
+  const row=event.target.closest("[data-booking-id]");
+  if(!row || event.target.closest("button,a,input,select,textarea")) return;
+  openBooking(row.dataset.bookingId);
+});
+
+document.addEventListener("keydown",event => {
+  if(event.key!=="Enter" && event.key!==" ") return;
+  const row=event.target.closest("[data-booking-id]");
+  if(!row || event.target!==row) return;
+  event.preventDefault();
+  openBooking(row.dataset.bookingId);
+});
 
 // --------------------------------------------------
 // KEYBOARD SHORTCUTS
