@@ -2352,7 +2352,7 @@ function openBooking(id) {
     <div><label>Payment type</label><input value="${escapeHTML(booking.payment_type || "Not recorded")}" readonly></div>
     <div><label>Verification</label><input value="${booking.payment_status === "verified" ? "Verified" : "Not verified"}" readonly></div></div>
     <div class="workflow-buttons"><button type="button" class="action-payment" id="recordPaymentButton">Record / Update Payment</button><button type="button" class="action-approve" id="verifyPaymentButton">Verify Payment</button></div>
-    <p class="workflow-muted">A negotiated payment can be lower than the original quotation. It can still be recorded and verified; the dashboard will not automatically decline the booking. Verification is Ndinelao's decision.</p>
+    <p class="workflow-muted">A negotiated payment can be lower than the original quote and still be accepted.</p>
     ${booking.payment_notes ? `<p class="workflow-muted">Payment notes: ${escapeHTML(booking.payment_notes)}</p>` : ""}`;
   modalDetails.appendChild(panel);
 
